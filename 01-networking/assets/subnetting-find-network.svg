@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1420" viewBox="0 0 1500 1420" role="img" aria-labelledby="title description">
+<title id="title">Find the /26 subnet containing an IPv4 interface address</title>
+<desc id="description">The final address octet 70 is binary 01000110. Applying mask octet 192, binary 11000000, keeps the two network bits and zeroes the six host bits to produce 64. Thus 192.168.1.70/26 is inside network 192.168.1.64/26, host range .65-.126, broadcast .127. Address .100 belongs to the same /26 but .130 is in .128/26.</desc>
+<rect x="0" y="0" width="1500" height="1420" rx="0" fill="#f8fafc" stroke="#f8fafc"/>
+<text x="64" y="45" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2563eb">PRACTICAL SUBNETTING / FIND THE NETWORK OF AN ADDRESS</text>
+<text x="64" y="109" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#0f172a">Which subnet contains 192.168.1.70/26?</text>
+<text x="64" y="157" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#475569">Keep the first 26 address bits. Set the remaining 6 host bits to zero.</text>
+<text x="64" y="199" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#475569">The first 24 bits stay 192.168.1. Now examine the final number: 70.</text>
+<text x="350" y="247" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#1d4ed8">NETWORK: 2 BITS</text>
+<text x="660" y="247" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#6d28d9">HOST: 6 BITS</text>
+<text x="391" y="285" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#64748b">128</text>
+<text x="527" y="285" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#64748b">64</text>
+<text x="663" y="285" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#64748b">32</text>
+<text x="799" y="285" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#64748b">16</text>
+<text x="935" y="285" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#64748b">8</text>
+<text x="1071" y="285" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#64748b">4</text>
+<text x="1207" y="285" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#64748b">2</text>
+<text x="1343" y="285" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#64748b">1</text>
+<text x="64" y="349" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#334155">Address octet: 70</text>
+<rect x="350" y="300" width="120" height="76" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="398" y="353" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#1d4ed8">0</text>
+<rect x="486" y="300" width="120" height="76" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="534" y="353" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#1d4ed8">1</text>
+<rect x="622" y="300" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="670" y="353" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">0</text>
+<rect x="758" y="300" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="806" y="353" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">0</text>
+<rect x="894" y="300" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="942" y="353" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">0</text>
+<rect x="1030" y="300" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1078" y="353" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">1</text>
+<rect x="1166" y="300" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1214" y="353" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">1</text>
+<rect x="1302" y="300" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1350" y="353" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">0</text>
+<text x="64" y="469" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#334155">Mask octet: 192</text>
+<rect x="350" y="420" width="120" height="76" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="398" y="473" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#1d4ed8">1</text>
+<rect x="486" y="420" width="120" height="76" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="534" y="473" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#1d4ed8">1</text>
+<rect x="622" y="420" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="670" y="473" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">0</text>
+<rect x="758" y="420" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="806" y="473" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">0</text>
+<rect x="894" y="420" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="942" y="473" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">0</text>
+<rect x="1030" y="420" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1078" y="473" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">0</text>
+<rect x="1166" y="420" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1214" y="473" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">0</text>
+<rect x="1302" y="420" width="120" height="76" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1350" y="473" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#6d28d9">0</text>
+<text x="64" y="589" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#334155">Network octet: 64</text>
+<rect x="350" y="540" width="120" height="76" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="398" y="593" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#1d4ed8">0</text>
+<rect x="486" y="540" width="120" height="76" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="534" y="593" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#1d4ed8">1</text>
+<rect x="622" y="540" width="120" height="76" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="670" y="593" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#334155">0</text>
+<rect x="758" y="540" width="120" height="76" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="806" y="593" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#334155">0</text>
+<rect x="894" y="540" width="120" height="76" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="942" y="593" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#334155">0</text>
+<rect x="1030" y="540" width="120" height="76" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1078" y="593" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#334155">0</text>
+<rect x="1166" y="540" width="120" height="76" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1214" y="593" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#334155">0</text>
+<rect x="1302" y="540" width="120" height="76" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1350" y="593" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#334155">0</text>
+<text x="64" y="683" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#334155">AND means: a mask bit of 1 copies the address bit; a mask bit of 0 writes zero.</text>
+<rect x="64" y="721" width="1372" height="183" rx="18" fill="#e3f6ef" stroke="#6ee7b7"/>
+<text x="88" y="781" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#047857">Network: 192.168.1.64/26</text>
+<text x="88" y="830" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#1e293b">Full range: 192.168.1.64 - 192.168.1.127</text>
+<text x="88" y="876" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#1e293b">Usual hosts: .65 - .126    |    Broadcast: .127</text>
+<text x="64" y="970" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#334155">COMPARE OTHER ADDRESSES USING THE SAME /26 MASK</text>
+<rect x="64" y="990" width="1372" height="269" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="65" y="991" width="1370" height="58" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="88" y="1031" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#334155">Interface address</text>
+<text x="550" y="1031" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#334155">Network after applying /26</text>
+<text x="1110" y="1031" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#334155">Same as .70?</text>
+<text x="88" y="1097" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#0f172a">192.168.1.70/26</text>
+<text x="550" y="1097" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#0f172a">192.168.1.64/26</text>
+<text x="1110" y="1097" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#047857">Yes</text>
+<line x1="88" y1="1118" x2="1412" y2="1118" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88" y="1162" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#0f172a">192.168.1.100/26</text>
+<text x="550" y="1162" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#0f172a">192.168.1.64/26</text>
+<text x="1110" y="1162" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#047857">Yes</text>
+<line x1="88" y1="1183" x2="1412" y2="1183" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88" y="1227" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#0f172a">192.168.1.130/26</text>
+<text x="550" y="1227" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#0f172a">192.168.1.128/26</text>
+<text x="1110" y="1227" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#92400e">No</text>
+<text x="64" y="1329" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#334155">Sharing 192.168.1 does not guarantee the same subnet. Apply the actual prefix.</text>
+<text x="64" y="1375" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#475569">With /26, .64 is a network address. Within the parent /24, .64 could be a host address.</text>
+<text x="64" y="1409" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">The result depends on the prefix, not on the address's final number alone.</text>
+</svg>

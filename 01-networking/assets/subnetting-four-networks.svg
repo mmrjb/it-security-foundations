@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1385" viewBox="0 0 1500 1385" role="img" aria-labelledby="title description">
+<title id="title">Split one IPv4 /24 into four equal /26 subnets</title>
+<desc id="description">Two extra network bits select subnet IDs 00, 01, 10 and 11. Six host bits provide 64 addresses per block. Four equal ranges cover last-octet values 0-63, 64-127, 128-191, and 192-255. Each conventional /26 has 62 usual host addresses, including any gateway. Every network, host range and broadcast address is shown.</desc>
+<rect x="0" y="0" width="1500" height="1385" rx="0" fill="#f8fafc" stroke="#f8fafc"/>
+<text x="64" y="45" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2563eb">PRACTICAL SUBNETTING / ONE NETWORK BECOMES FOUR</text>
+<text x="64" y="107" font-family="Arial, sans-serif" font-size="41" font-weight="700" fill="#0f172a">Split 192.168.1.0/24 into four /26 subnets</text>
+<text x="64" y="150" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#475569">Two extra network bits create four choices. Six host bits remain in each new subnet.</text>
+<text x="64" y="191" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#475569">Mask 1 = network bit; mask 0 = host bit. Only the last 8 mask bits are shown below.</text>
+<text x="350" y="223" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#334155">THE FIRST 24 MASK BITS ARE ALREADY 1</text>
+<text x="64" y="266" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#0f172a">Before: /24</text>
+<text x="64" y="303" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#475569">255.255.255.0</text>
+<text x="64" y="368" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#0f172a">After: /26</text>
+<text x="64" y="405" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#475569">255.255.255.192</text>
+<rect x="350" y="238" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="398" y="286" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="350" y="340" width="120" height="68" rx="11" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="398" y="388" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#1d4ed8">1</text>
+<rect x="486" y="238" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="534" y="286" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="486" y="340" width="120" height="68" rx="11" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="534" y="388" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#1d4ed8">1</text>
+<rect x="622" y="238" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="670" y="286" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="622" y="340" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="670" y="388" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="758" y="238" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="806" y="286" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="758" y="340" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="806" y="388" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="894" y="238" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="942" y="286" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="894" y="340" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="942" y="388" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="1030" y="238" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1078" y="286" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="1030" y="340" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1078" y="388" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="1166" y="238" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1214" y="286" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="1166" y="340" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1214" y="388" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="1302" y="238" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1350" y="286" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<rect x="1302" y="340" width="120" height="68" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1350" y="388" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#6d28d9">0</text>
+<text x="350" y="455" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1d4ed8">2 new network bits</text>
+<text x="660" y="455" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#6d28d9">6 remaining host bits</text>
+<text x="64" y="506" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#334155">Two borrowed address bits vary: 00, 01, 10, 11. Each block has 2^6 = 64 addresses.</text>
+<rect x="64" y="537" width="1372" height="57" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="88" y="578" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#334155">Parent block: 192.168.1.0 - 192.168.1.255  (256 addresses)</text>
+<text x="64" y="635" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#334155">FOUR EQUAL SLICES OF THE LAST OCTET</text>
+<rect x="64" y="651" width="343" height="66" rx="0" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="162" y="697" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#1d4ed8">0 - 63</text>
+<rect x="407" y="651" width="343" height="66" rx="0" fill="#e3f6ef" stroke="#6ee7b7"/>
+<text x="505" y="697" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#047857">64 - 127</text>
+<rect x="750" y="651" width="343" height="66" rx="0" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="848" y="697" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#6d28d9">128 - 191</text>
+<rect x="1093" y="651" width="343" height="66" rx="0" fill="#fff3da" stroke="#fcd34d"/>
+<text x="1191" y="697" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#92400e">192 - 255</text>
+<rect x="64" y="758" width="672" height="202" rx="16" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="88" y="809" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#1d4ed8">192.168.1.0/26</text>
+<rect x="629" y="778" width="82" height="44" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+<text x="654" y="811" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1d4ed8">00</text>
+<text x="88" y="859" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#1e293b">Usual hosts: 192.168.1.1 - 192.168.1.62</text>
+<text x="88" y="902" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#1e293b">Broadcast: 192.168.1.63</text>
+<text x="88" y="943" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#334155">64 total addresses; 62 usual host addresses</text>
+<rect x="764" y="758" width="672" height="202" rx="16" fill="#e3f6ef" stroke="#6ee7b7"/>
+<text x="788" y="809" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#047857">192.168.1.64/26</text>
+<rect x="1329" y="778" width="82" height="44" rx="9" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="1354" y="811" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#047857">01</text>
+<text x="788" y="859" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#1e293b">Usual hosts: 192.168.1.65 - 192.168.1.126</text>
+<text x="788" y="902" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#1e293b">Broadcast: 192.168.1.127</text>
+<text x="788" y="943" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#334155">64 total addresses; 62 usual host addresses</text>
+<rect x="64" y="984" width="672" height="202" rx="16" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="88" y="1035" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#6d28d9">192.168.1.128/26</text>
+<rect x="629" y="1004" width="82" height="44" rx="9" fill="#ffffff" stroke="#c4b5fd"/>
+<text x="654" y="1037" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#6d28d9">10</text>
+<text x="88" y="1085" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#1e293b">Usual hosts: 192.168.1.129 - 192.168.1.190</text>
+<text x="88" y="1128" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#1e293b">Broadcast: 192.168.1.191</text>
+<text x="88" y="1169" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#334155">64 total addresses; 62 usual host addresses</text>
+<rect x="764" y="984" width="672" height="202" rx="16" fill="#fff3da" stroke="#fcd34d"/>
+<text x="788" y="1035" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#92400e">192.168.1.192/26</text>
+<rect x="1329" y="1004" width="82" height="44" rx="9" fill="#ffffff" stroke="#fcd34d"/>
+<text x="1354" y="1037" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#92400e">11</text>
+<text x="788" y="1085" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#1e293b">Usual hosts: 192.168.1.193 - 192.168.1.254</text>
+<text x="788" y="1128" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#1e293b">Broadcast: 192.168.1.255</text>
+<text x="788" y="1169" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#334155">64 total addresses; 62 usual host addresses</text>
+<text x="64" y="1253" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#334155">Each gateway uses one of the 62 host addresses in its subnet.</text>
+<text x="64" y="1294" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#475569">Next network boundary = previous boundary + 64: 0, 64, 128, 192.</text>
+<text x="64" y="1333" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#475569">This count is for splitting this /24 into /26s on conventional IPv4 LANs.</text>
+<text x="64" y="1371" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#475569">Planning ranges alone does not create separate links, routing, or firewall rules.</text>
+</svg>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1450" viewBox="0 0 1500 1450" role="img" aria-labelledby="title description">
+<title id="title">How TCP/IP delivers a web page request</title>
+<desc id="description">Follow a browser's page request through HTTP, TCP, IP and Ethernet. The drawing explains the meaning of the request, service ports, computer addresses and local delivery addresses. The wrapped request crosses a local switch, and the server reads each layer to deliver the request to the web service.</desc>
+<rect x="0" y="0" width="1500" height="1450" rx="0" fill="#f8fafc" stroke="#f8fafc"/>
+<text x="64" y="45" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2563eb">A MESSAGE JOURNEY / STEPS 1 TO 6</text>
+<text x="64" y="108" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#0f172a">TCP/IP in action: one web request</text>
+<text x="64" y="155" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#475569">Follow the purple request. Each job adds information so the server can receive it.</text>
+<text x="64" y="199" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#475569">Example: your browser asks a server on the same wired network for its home page.</text>
+<text x="90" y="251" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#334155">WHAT EACH JOB DOES</text>
+<text x="770" y="251" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#334155">HEADER = EXTRA DELIVERY INFORMATION</text>
+<rect x="64" y="270" width="1372" height="118" rx="16" fill="#ffffff" stroke="#dbe2ea"/>
+<rect x="88" y="285" width="43" height="43" rx="11" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="101" y="318" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#6d28d9">1</text>
+<text x="152" y="313" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">HTTP: say what you want</text>
+<text x="90" y="351" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#334155">HTTP is the message format for web requests.</text>
+<text x="90" y="381" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#334155">GET / means: request the home page.</text>
+<rect x="1236" y="290" width="174" height="78" rx="10" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1248" y="322" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#6d28d9">HTTP request</text>
+<text x="1248" y="355" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">GET /</text>
+<line x1="1323" y1="393" x2="1323" y2="410" stroke="#94a3b8" stroke-width="3"/>
+<polygon points="1323,410 1318.6851701525623,402.10175694298664 1327.3148298474377,402.10175694298664" fill="#94a3b8"/>
+<rect x="64" y="414" width="1372" height="118" rx="16" fill="#ffffff" stroke="#dbe2ea"/>
+<rect x="88" y="429" width="43" height="43" rx="11" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="101" y="462" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#1d4ed8">2</text>
+<text x="152" y="457" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">TCP: reach the web service</text>
+<text x="90" y="495" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#334155">Port 80 identifies the web service in this example.</text>
+<text x="90" y="525" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#334155">TCP orders bytes and resends lost data.</text>
+<rect x="1084" y="434" width="140" height="78" rx="10" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="1096" y="466" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#1d4ed8">TCP header</text>
+<text x="1096" y="499" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">port 80</text>
+<rect x="1236" y="434" width="174" height="78" rx="10" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1248" y="466" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#6d28d9">HTTP request</text>
+<text x="1248" y="499" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">GET /</text>
+<line x1="1323" y1="537" x2="1323" y2="554" stroke="#94a3b8" stroke-width="3"/>
+<polygon points="1323,554 1318.6851701525623,546.1017569429866 1327.3148298474377,546.1017569429866" fill="#94a3b8"/>
+<rect x="64" y="558" width="1372" height="118" rx="16" fill="#ffffff" stroke="#dbe2ea"/>
+<rect x="88" y="573" width="43" height="43" rx="11" fill="#e3f6ef" stroke="#6ee7b7"/>
+<text x="101" y="606" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#047857">3</text>
+<text x="152" y="601" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">IP: reach the right computer</text>
+<text x="90" y="639" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#334155">The destination IP identifies the server.</text>
+<text x="90" y="669" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#334155">IP also carries the sender's address.</text>
+<rect x="927" y="578" width="145" height="78" rx="10" fill="#e3f6ef" stroke="#6ee7b7"/>
+<text x="939" y="610" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#047857">IP header</text>
+<text x="939" y="643" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">server IP</text>
+<rect x="1084" y="578" width="140" height="78" rx="10" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="1096" y="610" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#1d4ed8">TCP header</text>
+<text x="1096" y="643" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">port 80</text>
+<rect x="1236" y="578" width="174" height="78" rx="10" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1248" y="610" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#6d28d9">HTTP request</text>
+<text x="1248" y="643" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">GET /</text>
+<line x1="1323" y1="681" x2="1323" y2="698" stroke="#94a3b8" stroke-width="3"/>
+<polygon points="1323,698 1318.6851701525623,690.1017569429866 1327.3148298474377,690.1017569429866" fill="#94a3b8"/>
+<rect x="64" y="702" width="1372" height="118" rx="16" fill="#ffffff" stroke="#dbe2ea"/>
+<rect x="88" y="717" width="43" height="43" rx="11" fill="#fff3da" stroke="#fcd34d"/>
+<text x="101" y="750" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#92400e">4</text>
+<text x="152" y="745" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Ethernet: make local delivery</text>
+<text x="90" y="783" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#334155">Use the server's MAC address for local delivery.</text>
+<text x="90" y="813" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#334155">A MAC address identifies a network adapter.</text>
+<rect x="770" y="722" width="145" height="78" rx="10" fill="#fff3da" stroke="#fcd34d"/>
+<text x="782" y="754" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#92400e">Ethernet</text>
+<text x="782" y="787" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">server MAC</text>
+<rect x="927" y="722" width="145" height="78" rx="10" fill="#e3f6ef" stroke="#6ee7b7"/>
+<text x="939" y="754" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#047857">IP header</text>
+<text x="939" y="787" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">server IP</text>
+<rect x="1084" y="722" width="140" height="78" rx="10" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="1096" y="754" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#1d4ed8">TCP header</text>
+<text x="1096" y="787" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">port 80</text>
+<rect x="1236" y="722" width="174" height="78" rx="10" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1248" y="754" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#6d28d9">HTTP request</text>
+<text x="1248" y="787" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">GET /</text>
+<text x="64" y="890" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#0f172a">5  Send the wrapped request as signals</text>
+<text x="64" y="928" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#475569">The wrapped message is an Ethernet frame. The switch forwards it across the local network.</text>
+<rect x="167" y="955" width="110" height="66" rx="7" fill="#e8f0ff" stroke="#1d4ed8"/>
+<line x1="152" y1="1030" x2="292" y2="1030" stroke="#1d4ed8" stroke-width="5"/>
+<line x1="187" y1="1022" x2="177" y2="1030" stroke="#1d4ed8" stroke-width="3"/>
+<line x1="257" y1="1022" x2="267" y2="1030" stroke="#1d4ed8" stroke-width="3"/>
+<rect x="688" y="971" width="130" height="48" rx="8" fill="#e8f0ff" stroke="#1d4ed8"/>
+<rect x="700" y="991" width="10" height="12" rx="1" fill="#1d4ed8" stroke="#1d4ed8"/>
+<rect x="718" y="991" width="10" height="12" rx="1" fill="#1d4ed8" stroke="#1d4ed8"/>
+<rect x="736" y="991" width="10" height="12" rx="1" fill="#1d4ed8" stroke="#1d4ed8"/>
+<rect x="754" y="991" width="10" height="12" rx="1" fill="#1d4ed8" stroke="#1d4ed8"/>
+<rect x="772" y="991" width="10" height="12" rx="1" fill="#1d4ed8" stroke="#1d4ed8"/>
+<rect x="790" y="991" width="10" height="12" rx="1" fill="#1d4ed8" stroke="#1d4ed8"/>
+<rect x="1248" y="950" width="75" height="84" rx="7" fill="#e8f0ff" stroke="#1d4ed8"/>
+<line x1="1259" y1="968" x2="1312" y2="968" stroke="#1d4ed8" stroke-width="3"/>
+<line x1="1259" y1="984" x2="1312" y2="984" stroke="#1d4ed8" stroke-width="3"/>
+<rect x="1300" y="1015" width="8" height="8" rx="3" fill="#10b981" stroke="#10b981"/>
+<line x1="328" y1="996" x2="634" y2="996" stroke="#475569" stroke-width="4"/>
+<polygon points="634,996 620.8362615716444,1003.191383079063 620.8362615716444,988.808616920937" fill="#475569"/>
+<line x1="870" y1="996" x2="1176" y2="996" stroke="#475569" stroke-width="4"/>
+<polygon points="1176,996 1162.8362615716444,1003.191383079063 1162.8362615716444,988.808616920937" fill="#475569"/>
+<text x="111" y="1080" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1e293b">YOUR COMPUTER</text>
+<text x="635" y="1080" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1e293b">ETHERNET SWITCH</text>
+<text x="1201" y="1080" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1e293b">WEB SERVER</text>
+<rect x="64" y="1125" width="1372" height="207" rx="18" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="90" y="1177" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#0f172a">6  At the server: read the wrappers and deliver the request</text>
+<rect x="92" y="1210" width="232" height="55" rx="10" fill="#fff3da" stroke="#fcd34d"/>
+<text x="107" y="1247" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#92400e">Ethernet checked</text>
+<line x1="331" y1="1237" x2="356" y2="1237" stroke="#475569" stroke-width="3"/>
+<polygon points="356,1237 348.10175694298664,1241.3148298474377 348.10175694298664,1232.6851701525623" fill="#475569"/>
+<rect x="364" y="1210" width="170" height="55" rx="10" fill="#e3f6ef" stroke="#6ee7b7"/>
+<text x="379" y="1247" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#047857">IP checked</text>
+<line x1="541" y1="1237" x2="566" y2="1237" stroke="#475569" stroke-width="3"/>
+<polygon points="566,1237 558.1017569429866,1241.3148298474377 558.1017569429866,1232.6851701525623" fill="#475569"/>
+<rect x="574" y="1210" width="325" height="55" rx="10" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="589" y="1247" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1d4ed8">TCP delivers bytes</text>
+<line x1="906" y1="1237" x2="931" y2="1237" stroke="#475569" stroke-width="3"/>
+<polygon points="931,1237 923.1017569429866,1241.3148298474377 923.1017569429866,1232.6851701525623" fill="#475569"/>
+<rect x="939" y="1210" width="470" height="55" rx="10" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="954" y="1247" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#6d28d9">Web service reads the HTTP request</text>
+<text x="90" y="1312" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#334155">The server can now send a page response through the same layers.</text>
+<text x="64" y="1394" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">Plain HTTP/1.1 on one Ethernet network. Address lookup and TCP setup are omitted.</text>
+<text x="64" y="1426" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">Selected fields shown; Ethernet also has an end check. HTTPS adds TLS encryption.</text>
+</svg>

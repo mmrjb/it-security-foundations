@@ -1,62 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="950" viewBox="0 0 1400 950" role="img" aria-labelledby="title description">
-<title id="title">OSI and TCP/IP model comparison</title>
-<desc id="description">Seven OSI layers are conceptually grouped into four TCP/IP layers. OSI layers 7 to 5 map to Application, 4 to Transport, 3 to Internet, and 2 to 1 to Link. A five-layer teaching view splits Link into Data link and Physical. Lines indicate grouping rather than packet flow.</desc>
-<rect x="0" y="0" width="1400" height="950" rx="0" fill="#f8fafc" stroke="#f8fafc"/>
-<text x="64" y="41" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#2563eb">NETWORKING / REVIEW 01</text>
-<text x="64" y="106" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#0f172a">OSI &amp; TCP/IP</text>
-<text x="64" y="147" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#475569">Two ways to organize the functions of network communication.</text>
-<text x="64" y="206" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#334155">OSI / 7 layers</text>
-<text x="864" y="206" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#334155">TCP/IP / 4-layer view</text>
-<line x1="664" y1="268" x2="864" y2="344" stroke="#c4b5fd" stroke-width="2"/>
-<line x1="664" y1="344" x2="864" y2="344" stroke="#c4b5fd" stroke-width="2"/>
-<line x1="664" y1="420" x2="864" y2="344" stroke="#c4b5fd" stroke-width="2"/>
-<line x1="664" y1="496" x2="864" y2="496" stroke="#93c5fd" stroke-width="2"/>
-<line x1="664" y1="572" x2="864" y2="572" stroke="#6ee7b7" stroke-width="2"/>
-<line x1="664" y1="648" x2="864" y2="686" stroke="#fcd34d" stroke-width="2"/>
-<line x1="664" y1="724" x2="864" y2="686" stroke="#fcd34d" stroke-width="2"/>
-<rect x="64" y="236" width="600" height="64" rx="14" fill="#f1ebff" stroke="#c4b5fd"/>
-<text x="86" y="278" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#6d28d9">7</text>
-<text x="132" y="266" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Application</text>
-<text x="132" y="290" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#475569">Network services</text>
-<rect x="64" y="312" width="600" height="64" rx="14" fill="#f1ebff" stroke="#c4b5fd"/>
-<text x="86" y="354" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#6d28d9">6</text>
-<text x="132" y="342" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Presentation</text>
-<text x="132" y="366" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#475569">Data formats</text>
-<rect x="64" y="388" width="600" height="64" rx="14" fill="#f1ebff" stroke="#c4b5fd"/>
-<text x="86" y="430" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#6d28d9">5</text>
-<text x="132" y="418" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Session</text>
-<text x="132" y="442" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#475569">Session coordination</text>
-<rect x="64" y="464" width="600" height="64" rx="14" fill="#e8f0ff" stroke="#93c5fd"/>
-<text x="86" y="506" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1d4ed8">4</text>
-<text x="132" y="494" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Transport</text>
-<text x="132" y="518" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#475569">TCP / UDP; ports</text>
-<rect x="64" y="540" width="600" height="64" rx="14" fill="#e3f6ef" stroke="#6ee7b7"/>
-<text x="86" y="582" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#047857">3</text>
-<text x="132" y="570" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Network</text>
-<text x="132" y="594" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#475569">IP addressing; routing</text>
-<rect x="64" y="616" width="600" height="64" rx="14" fill="#fff3da" stroke="#fcd34d"/>
-<text x="86" y="658" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#92400e">2</text>
-<text x="132" y="646" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Data link</text>
-<text x="132" y="670" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#475569">Local delivery; MAC</text>
-<rect x="64" y="692" width="600" height="64" rx="14" fill="#fff3da" stroke="#fcd34d"/>
-<text x="86" y="734" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#92400e">1</text>
-<text x="132" y="722" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Physical</text>
-<text x="132" y="746" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#475569">Signals; cables / radio</text>
-<rect x="864" y="236" width="472" height="216" rx="14" fill="#f1ebff" stroke="#c4b5fd"/>
-<text x="892" y="310" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#6d28d9">Application</text>
-<text x="892" y="350" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#334155">HTTP / DNS</text>
-<text x="892" y="394" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#475569">OSI 7 + 6 + 5</text>
-<rect x="864" y="464" width="472" height="64" rx="14" fill="#e8f0ff" stroke="#93c5fd"/>
-<text x="892" y="494" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#1d4ed8">Transport</text>
-<text x="892" y="518" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#475569">TCP / UDP; ports</text>
-<rect x="864" y="540" width="472" height="64" rx="14" fill="#e3f6ef" stroke="#6ee7b7"/>
-<text x="892" y="570" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#047857">Internet</text>
-<text x="892" y="594" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#475569">IP addressing / routing</text>
-<rect x="864" y="616" width="472" height="140" rx="14" fill="#fff3da" stroke="#fcd34d"/>
-<text x="892" y="663" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#92400e">Link</text>
-<text x="892" y="702" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#334155">Ethernet / Wi-Fi</text>
-<text x="892" y="736" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#475569">OSI 2 + 1</text>
-<text x="64" y="819" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#334155">Lines show a conceptual grouping, not packet flow.</text>
-<text x="64" y="860" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">A 5-layer teaching view splits Link into Data link and Physical.</text>
-<text x="64" y="903" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">Use the layers to organize troubleshooting and security investigations.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1160" viewBox="0 0 1500 1160" role="img" aria-labelledby="title description">
+<title id="title">OSI and TCP/IP communication jobs</title>
+<desc id="description">Each of the seven OSI layers has a plain-language job and example. They are conceptually grouped into four TCP/IP layers: Application, Transport, Internet and Link. A five-layer view separates Data link and Physical.</desc>
+<rect x="0" y="0" width="1500" height="1160" rx="0" fill="#f8fafc" stroke="#f8fafc"/>
+<text x="64" y="45" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2563eb">NETWORK LAYERS / WHAT EACH JOB MEANS</text>
+<text x="64" y="106" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#0f172a">OSI and TCP/IP organize communication jobs</text>
+<text x="64" y="155" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#475569">A layer is a group of related jobs. TCP/IP combines some of the OSI groups.</text>
+<text x="64" y="215" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#334155">OSI: SEVEN GROUPS OF JOBS</text>
+<text x="1060" y="215" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#334155">TCP/IP: FOUR GROUPS</text>
+<line x1="924" y1="290" x2="1060" y2="394" stroke="#c4b5fd" stroke-width="2"/>
+<line x1="924" y1="394" x2="1060" y2="394" stroke="#c4b5fd" stroke-width="2"/>
+<line x1="924" y1="498" x2="1060" y2="394" stroke="#c4b5fd" stroke-width="2"/>
+<line x1="924" y1="602" x2="1060" y2="602" stroke="#93c5fd" stroke-width="2"/>
+<line x1="924" y1="706" x2="1060" y2="706" stroke="#6ee7b7" stroke-width="2"/>
+<line x1="924" y1="810" x2="1060" y2="862" stroke="#fcd34d" stroke-width="2"/>
+<line x1="924" y1="914" x2="1060" y2="862" stroke="#fcd34d" stroke-width="2"/>
+<rect x="64" y="244" width="860" height="92" rx="14" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="86" y="294" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#6d28d9">7</text>
+<text x="141" y="277" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Application</text>
+<text x="141" y="306" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#1e293b">What is being requested?</text>
+<text x="141" y="331" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#475569">Example: HTTP asks for a web page.</text>
+<rect x="64" y="348" width="860" height="92" rx="14" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="86" y="398" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#6d28d9">6</text>
+<text x="141" y="381" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Presentation</text>
+<text x="141" y="410" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#1e293b">How is the data represented?</text>
+<text x="141" y="435" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#475569">Example: agree how text bytes are interpreted.</text>
+<rect x="64" y="452" width="860" height="92" rx="14" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="86" y="502" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#6d28d9">5</text>
+<text x="141" y="485" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Session</text>
+<text x="141" y="514" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#1e293b">How is the dialogue coordinated?</text>
+<text x="141" y="539" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#475569">Example: track progress and synchronization.</text>
+<rect x="64" y="556" width="860" height="92" rx="14" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="86" y="606" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#1d4ed8">4</text>
+<text x="141" y="589" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Transport</text>
+<text x="141" y="618" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#1e293b">Which application gets the data, and how?</text>
+<text x="141" y="643" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#475569">Example: TCP uses ports, ordering, and retries.</text>
+<rect x="64" y="660" width="860" height="92" rx="14" fill="#e3f6ef" stroke="#6ee7b7"/>
+<text x="86" y="710" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#047857">3</text>
+<text x="141" y="693" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Network</text>
+<text x="141" y="722" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#1e293b">Which computer or network is the destination?</text>
+<text x="141" y="747" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#475569">Example: IP addresses and routing.</text>
+<rect x="64" y="764" width="860" height="92" rx="14" fill="#fff3da" stroke="#fcd34d"/>
+<text x="86" y="814" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#92400e">2</text>
+<text x="141" y="797" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Data link</text>
+<text x="141" y="826" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#1e293b">How do we reach the next local device?</text>
+<text x="141" y="851" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#475569">Example: Ethernet frames and MAC addresses.</text>
+<rect x="64" y="868" width="860" height="92" rx="14" fill="#fff3da" stroke="#fcd34d"/>
+<text x="86" y="918" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#92400e">1</text>
+<text x="141" y="901" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Physical</text>
+<text x="141" y="930" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#1e293b">How do bits cross the connection?</text>
+<text x="141" y="955" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#475569">Example: electrical, optical, or radio signals.</text>
+<rect x="1060" y="244" width="376" height="300" rx="14" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1085" y="321" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#6d28d9">Application</text>
+<text x="1085" y="368" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#334155">Web messages,</text>
+<text x="1085" y="403" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#334155">data representation,</text>
+<text x="1085" y="438" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#334155">and dialogue handling</text>
+<text x="1085" y="509" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">OSI groups 7 + 6 + 5</text>
+<rect x="1060" y="556" width="376" height="92" rx="14" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="1085" y="595" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1d4ed8">Transport</text>
+<text x="1085" y="630" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#334155">Application delivery</text>
+<rect x="1060" y="660" width="376" height="92" rx="14" fill="#e3f6ef" stroke="#6ee7b7"/>
+<text x="1085" y="699" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#047857">Internet</text>
+<text x="1085" y="734" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#334155">IP delivery / routing</text>
+<rect x="1060" y="764" width="376" height="196" rx="14" fill="#fff3da" stroke="#fcd34d"/>
+<text x="1085" y="819" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#92400e">Link</text>
+<text x="1085" y="863" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#334155">Local delivery and</text>
+<text x="1085" y="898" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#334155">the physical connection</text>
+<text x="1085" y="946" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">OSI groups 2 + 1</text>
+<text x="64" y="1026" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#334155">A five-layer TCP/IP view separates Link into Data link and Physical.</text>
+<text x="64" y="1068" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#475569">The lines compare responsibilities. They do not show packet flow or separate programs.</text>
+<text x="64" y="1106" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">OSI = Open Systems Interconnection. TCP = Transmission Control Protocol. IP = Internet Protocol.</text>
+<text x="64" y="1143" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">The grouping is conceptual; real applications and protocols may combine these jobs.</text>
 </svg>

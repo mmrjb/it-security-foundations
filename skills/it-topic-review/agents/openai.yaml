@@ -1,4 +1,4 @@
 interface:
   display_name: "IT Topic Review"
-  short_description: "Brief IT reviews with diagrams, websites, and YouTube"
-  default_prompt: "Use $it-topic-review to review the OSI and TCP/IP models with a brief explanation, a labeled image, and verified website and YouTube video references."
+  short_description: "Relearn IT through examples, diagrams, and videos"
+  default_prompt: "Use $it-topic-review to teach me OSI and TCP/IP from the foundations, with a worked example, self-explanatory images, and verified website and YouTube references."

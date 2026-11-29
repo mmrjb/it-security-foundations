@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1460" viewBox="0 0 1500 1460" role="img" aria-labelledby="title description">
+<title id="title">Choose local delivery or the default gateway</title>
+<desc id="description">A PC at 192.168.1.10/24 compares destination networks. A peer at 192.168.1.20 is local and reached through a switch. A server at 192.168.2.20 is reached through default gateway 192.168.1.1 and the router's other interface 192.168.2.1. The IP destination remains the server, while the first local next hop is the gateway.</desc>
+<rect x="0" y="0" width="1500" height="1460" rx="0" fill="#f8fafc" stroke="#f8fafc"/>
+<text x="64" y="45" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2563eb">IPV4 / CHOOSE LOCAL DELIVERY OR A ROUTER</text>
+<text x="64" y="105" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#0f172a">Is the destination local, or do I need a gateway?</text>
+<text x="64" y="157" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#475569">Your PC: 192.168.1.10/24    Network: 192.168.1.0/24    Gateway: 192.168.1.1</text>
+<rect x="64" y="215" width="656" height="229" rx="18" fill="#e3f6ef" stroke="#6ee7b7"/>
+<text x="88" y="270" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#047857">A. Destination: 192.168.1.20</text>
+<text x="88" y="325" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#1e293b">Apply /24: network is 192.168.1.0</text>
+<text x="88" y="376" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1e293b">Matches the PC's network.</text>
+<text x="88" y="417" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#047857">Send locally through the switch.</text>
+<rect x="752" y="215" width="684" height="229" rx="18" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="776" y="270" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#1d4ed8">B. Destination: 192.168.2.20</text>
+<text x="776" y="325" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#1e293b">Apply /24: network is 192.168.2.0</text>
+<text x="776" y="376" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1e293b">Different from the PC's network.</text>
+<text x="776" y="417" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1d4ed8">Send to the default gateway.</text>
+<rect x="64" y="500" width="736" height="625" rx="20" fill="#f0fdf7" stroke="#a7f3d0"/>
+<rect x="1060" y="500" width="376" height="625" rx="20" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="88" y="552" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#047857">NETWORK 1</text>
+<text x="88" y="597" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#0f172a">192.168.1.0/24</text>
+<text x="1084" y="552" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#1d4ed8">NETWORK 2</text>
+<text x="1084" y="597" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#0f172a">192.168.2.0/24</text>
+<line x1="446" y1="703" x2="540" y2="753" stroke="#1d4ed8" stroke-width="4"/>
+<polygon points="540,753 527.0008077466613,753.1449163922357 532.8545635118085,742.1398555537589" fill="#1d4ed8"/>
+<line x1="446" y1="733" x2="540" y2="783" stroke="#047857" stroke-width="4"/>
+<polygon points="540,783 527.0008077466613,783.1449163922357 532.8545635118085,772.1398555537589" fill="#047857"/>
+<line x1="540" y1="812" x2="446" y2="995" stroke="#047857" stroke-width="4"/>
+<polygon points="446,995 445.66875355472996,982.0042208470405 456.7565978639967,987.6996162845874" fill="#047857"/>
+<line x1="712" y1="774" x2="850" y2="774" stroke="#1d4ed8" stroke-width="4"/>
+<polygon points="850,774 838.5914266954252,780.2325320018547 838.5914266954252,767.7674679981453" fill="#1d4ed8"/>
+<line x1="1010" y1="774" x2="1084" y2="754" stroke="#1d4ed8" stroke-width="4"/>
+<polygon points="1084,754 1074.612704813859,762.9932579796341 1071.360457116309,750.9599414986989" fill="#1d4ed8"/>
+<rect x="112" y="648" width="334" height="136" rx="14" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="137" y="694" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">YOUR PC</text>
+<text x="137" y="747" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">192.168.1.10/24</text>
+<rect x="112" y="947" width="334" height="136" rx="14" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="137" y="993" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">LOCAL PEER</text>
+<text x="137" y="1046" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">192.168.1.20/24</text>
+<rect x="540" y="728" width="172" height="95" rx="14" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="565" y="770" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#0f172a">SWITCH</text>
+<text x="552" y="806" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">local frames</text>
+<text x="520" y="954" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#047857">A: local path</text>
+<text x="638" y="707" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#1d4ed8">B: via router</text>
+<rect x="850" y="720" width="160" height="105" rx="16" fill="#ffffff" stroke="#93c5fd"/>
+<text x="866" y="767" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">ROUTER</text>
+<text x="872" y="807" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#475569">forwards IP</text>
+<text x="570" y="862" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#475569">Router's network-1 interface</text>
+<text x="570" y="898" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#1d4ed8">PC gateway: 192.168.1.1</text>
+<text x="1084" y="862" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#475569">Router's network-2 interface</text>
+<text x="1084" y="898" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#1d4ed8">192.168.2.1</text>
+<text x="800" y="950" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#475569">One router with an</text>
+<text x="800" y="980" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#475569">interface in each subnet.</text>
+<rect x="1084" y="674" width="328" height="136" rx="14" fill="#ffffff" stroke="#93c5fd"/>
+<text x="1108" y="720" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">REMOTE SERVER</text>
+<text x="1108" y="773" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">192.168.2.20/24</text>
+<text x="1084" y="1008" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">Server's gateway:</text>
+<text x="1084" y="1051" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1d4ed8">192.168.2.1</text>
+<rect x="64" y="1170" width="1372" height="172" rx="18" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="88" y="1223" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#1d4ed8">Final destination and next hop have different jobs</text>
+<text x="88" y="1267" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#1e293b">IP destination stays 192.168.2.20. First local delivery goes to gateway 192.168.1.1.</text>
+<text x="88" y="1312" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#1e293b">The router then forwards the packet toward the server on network 192.168.2.0/24.</text>
+<text x="64" y="1401" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">Simple example: one PC interface, a local route and a default route, with no extra routes.</text>
+<text x="64" y="1437" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">Switches carry local frames; the router connects the two subnets. Addresses are not changed here.</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1325" viewBox="0 0 1500 1325" role="img" aria-labelledby="title description">
+<title id="title">Understand an IPv4 address and its subnet mask</title>
+<desc id="description">The address 192.168.1.10 and mask 255.255.255.0 are split into four octets, shown in decimal and binary. The first 24 bits identify the network, and the last 8 identify the host. The mask derives network 192.168.1.0/24. The diagram distinguishes the network address, 254 usual host addresses including the gateway, and local broadcast address.</desc>
+<rect x="0" y="0" width="1500" height="1325" rx="0" fill="#f8fafc" stroke="#f8fafc"/>
+<text x="64" y="45" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2563eb">IPV4 / UNDERSTAND THE ADDRESS AND MASK</text>
+<text x="64" y="109" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#0f172a">What does 192.168.1.10/24 mean?</text>
+<text x="64" y="157" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#475569">An IPv4 address identifies a network connection, such as an Ethernet adapter.</text>
+<text x="64" y="190" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#475569">The mask tells which bits name the network and which identify the host.</text>
+<rect x="310" y="204" width="810" height="35" rx="8" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="500" y="230" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#1d4ed8">NETWORK PORTION: FIRST 24 BITS</text>
+<rect x="1150" y="204" width="250" height="35" rx="8" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1170" y="230" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#6d28d9">HOST PART: 8 BITS</text>
+<text x="64" y="297.5" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#334155">IPv4 address</text>
+<rect x="310" y="254" width="250" height="86" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="396.525" y="318.5" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#1d4ed8">192</text>
+<text x="570" y="309" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="590" y="254" width="250" height="86" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="676.525" y="318.5" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#1d4ed8">168</text>
+<text x="850" y="309" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="870" y="254" width="250" height="86" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="982.175" y="318.5" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#1d4ed8">1</text>
+<text x="1130" y="309" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="1150" y="254" width="250" height="86" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1249.35" y="318.5" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#6d28d9">10</text>
+<text x="64" y="411.5" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#334155">Address in bits</text>
+<rect x="310" y="367" width="250" height="68" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="378" y="412.5" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1d4ed8">11000000</text>
+<text x="570" y="413" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="590" y="367" width="250" height="68" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="658" y="412.5" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1d4ed8">10101000</text>
+<text x="850" y="413" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="870" y="367" width="250" height="68" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="938" y="412.5" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1d4ed8">00000001</text>
+<text x="1130" y="413" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="1150" y="367" width="250" height="68" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1218" y="412.5" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#6d28d9">00001010</text>
+<text x="64" y="518.5" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#334155">Subnet mask</text>
+<rect x="310" y="474" width="250" height="86" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="398.235" y="537.5" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#1d4ed8">255</text>
+<text x="570" y="529" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="590" y="474" width="250" height="86" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="678.235" y="537.5" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#1d4ed8">255</text>
+<text x="850" y="529" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="870" y="474" width="250" height="86" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="958.235" y="537.5" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#1d4ed8">255</text>
+<text x="1130" y="529" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="1150" y="474" width="250" height="86" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1262.745" y="537.5" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#6d28d9">0</text>
+<text x="64" y="631.5" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#334155">Mask in bits</text>
+<rect x="310" y="587" width="250" height="68" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="378" y="632.5" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1d4ed8">11111111</text>
+<text x="570" y="633" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="590" y="587" width="250" height="68" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="658" y="632.5" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1d4ed8">11111111</text>
+<text x="850" y="633" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="870" y="587" width="250" height="68" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="938" y="632.5" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1d4ed8">11111111</text>
+<text x="1130" y="633" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="1150" y="587" width="250" height="68" rx="12" fill="#f1ebff" stroke="#c4b5fd"/>
+<text x="1218" y="632.5" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#6d28d9">00000000</text>
+<text x="64" y="726" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#334155">A mask bit of 1 keeps that address bit; a mask bit of 0 makes the result bit zero.</text>
+<line x1="1090" y1="742" x2="1090" y2="777" stroke="#64748b" stroke-width="3"/>
+<polygon points="1090,777 1084.7263190753538,767.3465918192059 1095.2736809246462,767.3465918192059" fill="#64748b"/>
+<text x="64" y="833.5" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#334155">Network ID</text>
+<rect x="310" y="789" width="250" height="86" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="398.235" y="852.5" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#1d4ed8">192</text>
+<text x="570" y="844" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="590" y="789" width="250" height="86" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="678.235" y="852.5" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#1d4ed8">168</text>
+<text x="850" y="844" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="870" y="789" width="250" height="86" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="982.745" y="852.5" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#1d4ed8">1</text>
+<text x="1130" y="844" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#64748b">.</text>
+<rect x="1150" y="789" width="250" height="86" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1262.745" y="852.5" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#334155">0</text>
+<text x="64" y="930" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#334155">Result: 192.168.1.0/24 names the subnet; 192.168.1.10 is one interface within it.</text>
+<text x="64" y="979" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#334155">WHAT THIS CONVENTIONAL /24 CONTAINS</text>
+<rect x="64" y="1001" width="304" height="126" rx="12" fill="#e8f0ff" stroke="#93c5fd"/>
+<text x="85" y="1040" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">NETWORK ADDRESS</text>
+<text x="85" y="1088" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#0f172a">192.168.1.0</text>
+<rect x="388" y="1001" width="720" height="126" rx="12" fill="#e3f6ef" stroke="#6ee7b7"/>
+<text x="410" y="1041" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#047857">USUAL HOST ADDRESSES: 254 TOTAL</text>
+<text x="440" y="1089" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">192.168.1.1  -  192.168.1.254</text>
+<rect x="1128" y="1001" width="308" height="126" rx="12" fill="#fff3da" stroke="#fcd34d"/>
+<text x="1149" y="1039" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#92400e">BROADCAST ADDRESS</text>
+<text x="1149" y="1088" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#0f172a">192.168.1.255</text>
+<text x="64" y="1184" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#334155">The gateway uses one of those 254 host addresses, such as 192.168.1.1.</text>
+<text x="64" y="1223" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#475569">Broadcast means delivery to all hosts on this local network.</text>
+<text x="64" y="1263" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#475569">Each number represents 8 bits (0-255). /24 uses the first 24 of IPv4's 32 bits for the prefix.</text>
+<text x="64" y="1303" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#475569">Comparing the first three numbers works for /24. Other prefixes can split inside a number.</text>
+</svg>

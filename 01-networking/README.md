@@ -12,6 +12,8 @@ Network fundamentals and troubleshooting.
 
 ## Notes and practice
 
-Add topic notes, command examples, and short exercises in this folder as you review.
+1. [OSI and TCP/IP Models](./01-osi-and-tcp-ip.md) - A brief explanation, a comparison diagram, and verified references.
+
+Use `$it-topic-review` to create another topic review with the same format.
 
 [Back to review categories](../README.md)

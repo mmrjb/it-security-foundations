@@ -1,0 +1,4 @@
+interface:
+  display_name: "IT Topic Review"
+  short_description: "Brief IT reviews with diagrams and verified references"
+  default_prompt: "Use $it-topic-review to review the OSI and TCP/IP models with a brief explanation, a labeled image, and verified learning references."

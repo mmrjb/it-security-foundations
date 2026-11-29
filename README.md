@@ -32,3 +32,11 @@ The folder numbers suggest a study order. Start with networking, Linux, and Wind
 5. Check off a topic when you can explain it clearly and demonstrate it where applicable.
 
 The checklists are starting points for review. Add more detailed topic files as you progress.
+
+## Reusable review skill
+
+[IT Topic Review](./skills/it-topic-review/SKILL.md) creates a brief explanation, a labeled image, and verified learning references for one topic at a time.
+
+Example request: "Use `$it-topic-review` to review DNS and save it in the networking folder."
+
+Start with the [OSI and TCP/IP review](./01-networking/01-osi-and-tcp-ip.md).

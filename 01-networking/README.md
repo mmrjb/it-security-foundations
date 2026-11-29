@@ -12,7 +12,7 @@ Network fundamentals and troubleshooting.
 
 ## Notes and practice
 
-1. [OSI and TCP/IP Models](./01-osi-and-tcp-ip.md) - A brief explanation, a comparison diagram, and verified references.
+1. [OSI and TCP/IP Models](./01-osi-and-tcp-ip.md) - A brief explanation, a comparison diagram, and verified website and YouTube references.
 
 Use `$it-topic-review` to create another topic review with the same format.
 

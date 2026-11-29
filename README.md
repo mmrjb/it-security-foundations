@@ -35,7 +35,7 @@ The checklists are starting points for review. Add more detailed topic files as 
 
 ## Reusable review skill
 
-[IT Topic Review](./skills/it-topic-review/SKILL.md) creates a brief explanation, a labeled image, and verified learning references for one topic at a time.
+[IT Topic Review](./skills/it-topic-review/SKILL.md) creates a brief explanation, a labeled image, and verified website and YouTube video references for one topic at a time.
 
 Example request: "Use `$it-topic-review` to review DNS and save it in the networking folder."
 

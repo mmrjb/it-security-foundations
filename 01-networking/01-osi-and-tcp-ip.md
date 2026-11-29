@@ -18,9 +18,20 @@ For security interviews, use this vocabulary to explain where you would investig
 
 ## Learning references
 
+### Websites
+
 - [Cloudflare: What is the OSI Model?](https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/) - Start here for the seven layers and their use in troubleshooting.
 - [AWS: What is the OSI Model?](https://aws.amazon.com/what-is/osi-model/) - Read the layer overview and the alternative five-layer TCP/IP teaching model.
 - [RFC 1122: Internet Protocol Suite, section 1.1.3](https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3) - Optional deeper reading for the four-layer Internet architecture.
+
+### YouTube video
+
+[How the TCP/IP Model Actually Works | CCNA Day 3](https://www.youtube.com/watch?v=yM-XNq9ADlI) by **Jeremy's IT Lab** explains layered networking, encapsulation, and the comparison with OSI. The video uses a five-layer TCP/IP view; the diagram above shows the four-layer grouping.
+
+Useful chapters from the publisher's description:
+
+- [14:43 - TCP/IP overview](https://www.youtube.com/watch?v=yM-XNq9ADlI&t=883s)
+- [36:14 - OSI comparison](https://www.youtube.com/watch?v=yM-XNq9ADlI&t=2174s)
 
 References checked: 2026-11-29.
 

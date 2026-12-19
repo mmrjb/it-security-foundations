@@ -1,0 +1,84 @@
+/* Hallmark · shape: app screen · scope: lesson diagrams */
+/* Critique: Keep step controls visible and separate from the original diagram link. */
+.animation-links {
+  display: flex;
+  gap: var(--space-xs) var(--space-lg);
+  margin-top: var(--space-md);
+  flex-wrap: wrap;
+}
+.animation-links a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  gap: var(--space-xs);
+  font-size: 15px;
+  min-height: 36px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.animation-links a:hover { text-decoration: underline; }
+.walkthrough {
+  margin: 28px 0 var(--space-md);
+  border: 1px solid var(--line);
+  overflow: clip;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+.walk-stage { position: relative; }
+.walk-stage::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  transform-origin: left center;
+  background: var(--accent);
+  transform: scaleX(var(--elapsed, 0));
+}
+@media (prefers-reduced-motion: reduce) {
+  .walk-stage::after { display: none; }
+}
+.walk-stage svg, .walk-stage img { width: 100%; height: auto; display: block; }
+.walk-caption {
+  display: block;
+  line-height: 1.5;
+  font-size: 16px;
+  padding: var(--space-md) 20px;
+  border-block: 1px solid var(--line);
+}
+.walk-actions, .walk-player { display: flex; align-items: center; }
+.walk-actions {
+  font-size: 14px;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.walk-player { margin-right: auto; gap: var(--space-2xs); }
+.walk-player button {
+  min-width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--soft);
+  border-radius: 8px;
+}
+.walk-player button:disabled { color: var(--muted); cursor: not-allowed; opacity: .5; }
+.walk-player button:enabled:hover { background: var(--raised); }
+.walk-player .walk-play {
+  color: var(--accent-text);
+  background: var(--accent);
+  font-size: 15px;
+  font-weight: 650;
+  min-width: 84px;
+}
+.walk-player .walk-play:enabled:hover {
+  background: color-mix(in srgb, var(--accent), var(--text) 12%);
+}
+@media (max-width: 540px) {
+  .walk-player { flex-basis: 100%; justify-content: center; gap: var(--space-md); }
+  .walk-caption { padding: var(--space-sm) var(--space-md); min-height: 74px; }
+  .walk-actions { gap: var(--space-sm); }
+}

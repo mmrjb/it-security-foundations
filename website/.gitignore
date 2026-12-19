@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 public/assets/networking/
+public/walkthroughs/
 .hallmark/
 *.log
 

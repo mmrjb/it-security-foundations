@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import GithubSlugger from 'github-slugger';
 import { marked, Renderer, type Tokens } from 'marked';
+import { walkthroughs } from './walkthroughs.mjs';
 
 const source = resolve(process.cwd(), '../01-networking');
 const base = import.meta.env.BASE_URL;
@@ -19,6 +20,7 @@ function siteLink(href: string) {
 
 class LessonRenderer extends Renderer {
   sections: { title: string; id: string }[] = [];
+  animations: { id: string; label: string }[] = [];
   slugger = new GithubSlugger();
 
   override heading({ depth, text, tokens }: Tokens.Heading) {
@@ -32,6 +34,41 @@ class LessonRenderer extends Renderer {
     const section = this.sections.at(-1);
     const label = section ? `aria-labelledby="${section.id}"` : 'aria-label="Data table"';
     return `<div class="lesson-table" role="region" ${label} tabindex="0">${super.table(token)}</div>`;
+  }
+
+  override paragraph(token: Tokens.Paragraph) {
+    // Replace only standalone images with a known walkthrough. Other Markdown
+    // and future illustrations keep the normal image renderer.
+    const image = token.tokens.length === 1 ? token.tokens[0] : null;
+    if (image?.type !== 'image' || !image.href.startsWith(base+'assets/networking/')) {
+      return super.paragraph(token);
+    }
+    const id = image.href.split('/').pop()?.replace(/\.png$/, '');
+    if (!id || !Object.hasOwn(walkthroughs, id)) return super.paragraph(token);
+    const {label} = walkthroughs[id as keyof typeof walkthroughs];
+    this.animations.push({id, label});
+    const gif = base+'walkthroughs/'+id+'.gif';
+    const fallback = super.image({...(image as Tokens.Image), href: gif});
+    return `<figure class="walkthrough" id="walk-${id}" data-walkthrough="${id}">
+      <div class="walk-stage">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="${image.href}">
+          ${fallback}
+        </picture>
+      </div>
+      <figcaption>
+        <span class="walk-caption" hidden></span>
+        <div class="walk-actions">
+          <div class="walk-player" hidden>
+            <button type="button" class="walk-prev" aria-label="Previous step" title="Previous step">‹</button>
+            <button type="button" class="walk-play">Play</button>
+            <button type="button" class="walk-next" aria-label="Next step" title="Next step">›</button>
+          </div>
+          <a href="${image.href}">Original diagram</a>
+          <a href="${gif}" download>Download GIF</a>
+        </div>
+      </figcaption>
+    </figure>\n`;
   }
 
   override image(token: Tokens.Image) {
@@ -66,6 +103,7 @@ function readLesson(filename: string) {
     number: slug.split('-')[0],
     url: `${lessonsUrl}${slug}/`,
     sections: renderer.sections,
+    animations: renderer.animations,
   };
 }
 

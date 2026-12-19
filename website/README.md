@@ -18,6 +18,7 @@ Open [the local lab](http://127.0.0.1:4321/it-security-foundations/) using the p
 
 - Add numbered Markdown files such as `04-dns.md` in [01-networking](../01-networking/). Start with an H1. Use H2 headings for sections. A title in the form `# Topic: Short summary` also supplies a summary for the lesson index.
 - Store diagrams in `01-networking/assets/` and link to them with relative URLs. The Astro config copies images at startup and build time. Restart the dev server to pick up new files. Review Markdown before publishing because the renderer supports embedded HTML.
+- The six animated diagrams in `src/lib/walkthroughs.mjs` share their steps with the downloadable GIFs. The site matches each animation to the original illustration by filename. The development server and production build regenerate the GIFs with `npm run diagrams`. The original PNG and SVG files remain available from the lesson.
 - Edit `src/lib/protocol.ts` to change the example messages, error scenarios or quiz questions. The scenario data drives the animation, explanations and packet details.
 - The topic list, lesson pages and diagrams use the original repository content. There is no separate website copy to update by hand.
 

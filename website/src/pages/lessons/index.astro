@@ -1,0 +1,41 @@
+---
+import { ArrowRight, ChevronRight, Route } from 'lucide-react';
+import Layout from '../../layouts/Layout.astro';
+import { getLessons } from '../../lib/lessons';
+import '../../styles/lessons.css';
+
+const lessons = getLessons();
+const description = 'Start with a web request, then see how addresses and subnets guide packets.';
+---
+
+<Layout title="Networking lessons" description={description} active="lessons">
+  <main id="main" class="wrap lessons-hub">
+    <header>
+      <h1>Networking lessons</h1>
+      <p>{description}</p>
+    </header>
+    <ol class="lesson-list" role="list">
+      {lessons.map(lesson => (
+        <li>
+          <a href={lesson.url}>
+            <span class="lesson-number">{lesson.number}</span>
+            <div>
+              <h2>{lesson.subject}</h2>
+              {lesson.summary && <p>{lesson.summary}</p>}
+            </div>
+            <span class="section-count">{lesson.sections.length} {lesson.sections.length === 1 ? 'section' : 'sections'}</span>
+            <ChevronRight size={20} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ol>
+    <a class="lesson-lab" href={import.meta.env.BASE_URL}>
+      <Route size={28} aria-hidden="true" />
+      <div>
+        <h2>Protocol lab</h2>
+        <p>Step through DNS, TCP, TLS and HTTP as a browser opens a website.</p>
+      </div>
+      <ArrowRight size={21} aria-hidden="true" />
+    </a>
+  </main>
+</Layout>

@@ -1,0 +1,87 @@
+---
+import '@fontsource-variable/host-grotesk/index.css';
+import '@fontsource-variable/atkinson-hyperlegible-mono/index.css';
+import '../styles/global.css';
+import { Sun, Moon, BookOpen, Workflow, BrainCircuit, ArrowUpRight } from 'lucide-react';
+
+interface Props {
+  title: string;
+  description?: string;
+  active: 'lab' | 'lessons' | 'quiz';
+}
+const { title, active, description = 'Learn how a web request works with interactive protocol diagrams, networking lessons and quizzes.' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const repo = 'https://github.com/mmrjb/it-security-foundations';
+const navigation = [
+  { id: 'lab', name: 'Protocol lab', href: base, Icon: Workflow },
+  { id: 'lessons', name: 'Lessons', href: base+'lessons/', Icon: BookOpen },
+  { id: 'quiz', name: 'Quiz', href: base+'quiz/', Icon: BrainCircuit },
+];
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={base+'packet.svg'} type="image/svg+xml" />
+    <title>{title} | PacketPath</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('packetpath.theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+    <style is:global>html, body { overflow-x: clip; }</style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="brand" href={base} aria-label="PacketPath home">
+          <svg width="35" height="36" viewBox="0 0 40 40" aria-hidden="true">
+            <path fill="currentColor" d="M20 2 37 11.6 20 21.3 3 11.6ZM3 17.4 20 27l17-9.6v5.3L20 32.3 3 22.7Z"/>
+            <path d="M3 28.5 20 38l17-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
+          </svg>
+          PacketPath
+        </a>
+        <nav class="tabs" aria-label="Main">
+          {navigation.map(({href, Icon, id, name}) => (
+            <a href={href} aria-current={active === id ? 'page' : undefined}>
+              <Icon size={18} aria-hidden="true" />{name}
+            </a>
+          ))}
+        </nav>
+        <div class="mast-side">
+          <a class="repo" href={repo} target="_blank" rel="noopener noreferrer" aria-label="GitHub repository (new tab)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.52-1.35-1.28-1.7-1.28-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.73 1.26 3.4.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.26.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.84 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.77.12 3.06.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.43-5.3 5.72.42.37.79 1.08.79 2.18v3.16c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+            <span>GitHub</span><ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+          <button type="button" class="theme-switch" aria-label="Switch to light mode" hidden>
+            <Sun size={20} className="day" aria-hidden="true" /><Moon size={20} className="night" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </header>
+    <slot />
+    <footer class="wrap bottom">
+      <span>PacketPath</span>
+      <a href={repo}>IT Security Foundations <ArrowUpRight size={15} aria-hidden="true" /></a>
+    </footer>
+    <script>
+      const themeButton = document.querySelector<HTMLButtonElement>('.theme-switch')!;
+      themeButton.hidden = false;
+      function labelTheme() {
+        const label = document.documentElement.dataset.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+        themeButton.setAttribute('aria-label', label);
+        themeButton.title = label;
+      }
+      labelTheme();
+      themeButton.addEventListener('click', () => {
+        const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        labelTheme();
+        try { localStorage.setItem('packetpath.theme', theme); } catch {}
+      });
+    </script>
+  </body>
+</html>

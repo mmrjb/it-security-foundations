@@ -2,6 +2,8 @@
 
 IT fundamentals, cybersecurity interview preparation, and hands-on DevSecOps learning—notes, labs, and practical examples.
 
+[Open PacketPath](https://mmrjb.github.io/it-security-foundations/) to trace a web request, read the [networking lessons](https://mmrjb.github.io/it-security-foundations/lessons/) and [test your understanding](https://mmrjb.github.io/it-security-foundations/quiz/).
+
 ## Review categories
 
 The folder numbers suggest a study order. Start with networking, Linux, and Windows; use the labs and interview preparation folders throughout your review.

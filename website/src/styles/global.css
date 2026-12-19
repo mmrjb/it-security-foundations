@@ -1,0 +1,116 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Console (deal 1/3, seed interactive-network-protocols-web-0570·260ecd48·2026-12-19·r0)
+ * nav: top bar · signature: illustrated network path · states: paused, playing, complete and failed
+ * axes: dark/grotesk-sans/mint · posture: restrained · v2.0.0 */
+/* Hallmark · pre-emit critique: heavy packet details compete with the diagram. Keep the inspector below the transport controls. */
+@import './tokens.css';
+@import './base.css';
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+:root {
+  --bg: #0a0e15;
+  --surface: #111721;
+  --raised: #1a2230;
+  --line: #27303d;
+  --field-edge: #5f7086;
+  --text: #f2f5fc;
+  --muted: #a0adbf;
+  --soft: #cad4e1;
+  --accent: #56e9c2;
+  --accent-text: #06221c;
+  --blue: #79baff;
+  --purple: #ba9bff;
+  --danger: #ff9091;
+  --grid: #243040;
+  --canvas: #0e1520;
+  --track: #374558;
+  --path: #495b73;
+  --focus: #8bf9df;
+  --font: 'Host Grotesk Variable', system-ui, sans-serif;
+  --mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
+  --font-display: var(--font);
+  --font-body: var(--font);
+  --font-outlier: var(--mono);
+  --color-paper: var(--bg);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-focus: var(--focus);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-text);
+  --display-weight: 610;
+  --container: 1180px;
+  --gutter: 4.5%;
+  --gap: var(--space-lg);
+  --radius: 16px;
+  --hover: color-mix(in srgb, var(--text) 6%, transparent);
+  --tint: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f8fc;
+  --surface: #fff;
+  --raised: #e7eef6;
+  --line: #d3dce8;
+  --field-edge: #758398;
+  --text: #101b2c;
+  --muted: #506078;
+  --soft: #34445a;
+  --accent: #00745c;
+  --accent-text: #fff;
+  --blue: #1b65b6;
+  --purple: #7441c6;
+  --danger: #b13644;
+  --grid: #d3ddea;
+  --canvas: #f4f8ff;
+  --track: #cfd9e6;
+  --path: #91a4be;
+  --focus: #006f58;
+}
+body { min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.wrap { width: min(var(--container), 100% - var(--gutter) * 2); margin-inline: auto; }
+button, select { color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+button, a, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button, a { transition: color .14s, background-color .14s, border-color .14s, opacity .14s; }
+button:enabled:active { opacity: .8; }
+button svg, a svg { flex: none; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 20; background: var(--surface); padding: var(--space-sm) 20px; }
+.skip:not(:focus) { transform: translateY(-160%); }
+.mast { border-bottom: 1px solid var(--line); }
+.mast-inner, .mast a, .tabs, .mast-side, .bottom, .bottom a { display: flex; align-items: center; }
+.mast a, .bottom a { text-decoration: none; }
+.mast-inner { height: 74px; gap: clamp(44px, 6vw, 88px); }
+.brand { font-size: 23px; font-weight: 680; letter-spacing: -.045em; gap: var(--space-xs); }
+.brand svg { color: var(--accent); }
+.tabs { gap: 32px; align-self: stretch; }
+.tabs a { height: 100%; gap: var(--space-xs); color: var(--muted); font-weight: 510; position: relative; font-size: 15px; }
+.tabs a:hover, .repo:hover, .bottom a:hover { color: var(--text); }
+.tabs a[aria-current] { color: var(--accent); }
+.tabs a[aria-current]::after { content: ''; position: absolute; inset: auto 0 -1px; border-bottom: 2px solid; }
+.mast-side { margin-left: auto; gap: 20px; color: var(--soft); }
+.repo { gap: var(--space-xs); font-weight: 510; font-size: 14px; min-height: 44px; }
+.repo svg:last-child { color: var(--muted); }
+.theme-switch { display: grid; place-items: center; position: relative; width: 40px; height: 40px; border-radius: 9px; margin-right: calc(-1 * var(--space-xs)); }
+.theme-switch::before { content:''; position:absolute; left:-10px; height:21px; border-left:1px solid var(--line); }
+.theme-switch:hover { background: var(--raised); }
+[data-theme=dark] .night, [data-theme=light] .day { display: none; }
+.bottom { justify-content: space-between; margin-block: 48px 0; padding-block: var(--space-lg) 28px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.bottom span { font-size:16px; font-weight:640; letter-spacing:-.03em; }
+.bottom a { gap: var(--space-xs); }
+@media (max-width: 800px) {
+  .mast-inner { gap: 36px; }
+  .tabs { gap: 20px; }
+  .repo span, .repo svg:last-child { display: none; }
+}
+@media (max-width: 650px) {
+  :root { --gap: var(--space-md); --radius: 13px; --gutter: 4%; }
+  .mast-inner { height: auto; display: grid; grid-template-columns: 1fr auto; gap: 0; }
+  .brand { height: 58px; font-size: 21px; }
+  .brand svg { width: 30px; }
+  .tabs { grid-area: 2/1/3/-1; justify-content: space-between; height: 46px; gap: 0; }
+  .tabs a { font-size: 14px; gap: var(--space-xs); padding-inline: var(--space-2xs); }
+  .repo { justify-content: center; width: 40px; }
+  .mast-side { gap: var(--space-sm); }
+  .theme-switch::before { left: -6px; }
+  .bottom { font-size: 13px; margin-top: 32px; }
+}

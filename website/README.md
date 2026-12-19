@@ -1,0 +1,34 @@
+# PacketPath
+
+[PacketPath](https://mmrjb.github.io/it-security-foundations/) is the interactive companion to IT Security Foundations. The protocol lab follows a new HTTPS connection over TCP. Compare the successful request with a DNS failure or an expired certificate. The diagram is a simulation and uses example addresses. The quiz stores the best score in this browser.
+
+## Local development
+
+Run these commands from the repository root with Node.js 22.23.4 or newer and npm. The dependencies are already installed in the original working copy. A fresh checkout needs `npm ci` once.
+
+```powershell
+Set-Location website
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open [the local lab](http://127.0.0.1:4321/it-security-foundations/) using the port printed by Astro. Use the left and right arrow keys to step through the exchange. Press Space to play or pause when focus is on the page. Select a protocol to jump to its first message.
+
+## Editing the site
+
+- Add numbered Markdown files such as `04-dns.md` in [01-networking](../01-networking/). Start with an H1. Use H2 headings for sections. A title in the form `# Topic: Short summary` also supplies a summary for the lesson index.
+- Store diagrams in `01-networking/assets/` and link to them with relative URLs. The Astro config copies images at startup and build time. Restart the dev server to pick up new files. Review Markdown before publishing because the renderer supports embedded HTML.
+- Edit `src/lib/protocol.ts` to change the example messages, error scenarios or quiz questions. The scenario data drives the animation, explanations and packet details.
+- The topic list, lesson pages and diagrams use the original repository content. There is no separate website copy to update by hand.
+
+## Checks and preview
+
+```powershell
+npm.cmd run check
+npm.cmd test
+npm.cmd run preview
+```
+
+The test command builds the site and runs Playwright against the generated pages. It uses Playwright Chromium by default. Run `npx.cmd playwright install chromium` once if needed, or point the `CHROME_PATH` environment variable at a local Chrome for Testing executable.
+
+Astro generates static files in `website/dist/`. The base path is `/it-security-foundations/` for the existing GitHub repository. Serving the generated files over HTTP preserves the route and asset paths. The [Pages workflow](../.github/workflows/pages.yml) publishes the tested build after updates to the site, networking lessons or workflow reach `main`.

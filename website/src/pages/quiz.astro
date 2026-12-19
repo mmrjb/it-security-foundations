@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Quiz from '../components/Quiz';
+import { BookOpen, Waypoints } from 'lucide-react';
+import '../styles/quiz.css';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="Web request quiz" active="quiz">
+  <main id="main" class="wrap">
+    <div class="quiz">
+      <Quiz client:load />
+      <noscript>
+        <p>Enable JavaScript for instant feedback, or review the networking lessons below.</p>
+      </noscript>
+      <nav class="quiz-study" aria-label="Study resources">
+        <a href={base}><Waypoints size={18} aria-hidden="true" />Protocol lab</a>
+        <a href={base + 'lessons/'}><BookOpen size={18} aria-hidden="true" />Networking lessons</a>
+      </nav>
+    </div>
+  </main>
+</Layout>

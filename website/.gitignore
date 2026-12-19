@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+public/assets/networking/
+.hallmark/
+*.log
+
+test-results/
+playwright-report/

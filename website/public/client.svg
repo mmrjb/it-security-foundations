@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 176" fill="none">
+  <defs>
+    <linearGradient id="frame" x2=".8" y2="1">
+      <stop stop-color="#b9d1e4"/><stop offset=".18" stop-color="#597b98"/><stop offset=".62" stop-color="#344b6c"/><stop offset="1" stop-color="#1b3047"/>
+    </linearGradient>
+    <linearGradient id="screen" x2="1" y2=".85">
+      <stop stop-color="#185453"/><stop offset=".4" stop-color="#07393f"/><stop offset="1" stop-color="#081d32"/>
+    </linearGradient>
+    <linearGradient id="keys" x2="1" y2=".2">
+      <stop stop-color="#507994"/><stop offset=".55" stop-color="#3d5874"/><stop offset="1" stop-color="#66899a"/>
+    </linearGradient>
+    <linearGradient id="lip"><stop stop-color="#0e233c"/><stop offset=".6" stop-color="#335876"/><stop offset=".63" stop-color="#172a3d"/><stop offset="1" stop-color="#425770"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#38ffcb" stop-opacity=".7"/><stop offset="1" stop-color="#01f7c5" stop-opacity="0"/></radialGradient>
+    <pattern id="keyboard" width="7.5" height="6.8" patternUnits="userSpaceOnUse">
+      <rect x=".3" y=".5" width="6.2" height="5.6" rx=".7" fill="#0c1a31" stroke="#64788c" stroke-width=".4"/>
+      <path d="M1 1h4.8" stroke="#314a5e"/>
+    </pattern>
+    <filter id="a" x="-60%" y="-90%" width="220%" height="280%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <ellipse cx="104" cy="127" rx="96" ry="47" fill="url(#light)" opacity=".55"/>
+  <path d="m18 127 104-39 69 37-104 41Z" fill="#052332" stroke="#379078" opacity=".8"/>
+  <path d="m21 124 102-38 66 36-102 40Z" stroke="#40efbd" stroke-width="2" filter="url(#a)"/>
+  <path d="m21 124 102-38 66 36-102 40Z" stroke="#53e8bd" stroke-width="1.2"/>
+  <g transform="matrix(1 -.368 .14 1 11 46)">
+    <rect x="-2.5" y="-1.6" width="111" height="79" rx="5" fill="url(#frame)" stroke="#82abc1"/>
+    <rect width="109" height="78" rx="4" fill="#101e2d" stroke="#578ca1" stroke-width="1.4"/>
+    <rect x="4" y="5" width="101" height="67.5" rx="1.6" fill="url(#screen)" stroke="#40e7bd" stroke-width="1.2"/>
+    <path d="m4 5 60 .1L26 72H4Z" fill="#90ffe9" opacity=".045"/>
+    <circle cx="54" cy="2.6" r=".9" fill="#8bbec5"/>
+    <ellipse cx="54" cy="40" rx="46" ry="31" fill="url(#light)" opacity=".18"/>
+    <path id="prompt" d="m34 27 13 12-13 12m21-1h18" stroke="#5bfbd0" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"/>
+    <use href="#prompt" filter="url(#a)" opacity=".68"/>
+  </g>
+  <path d="M21 122v4q0 3 4 5l56 30q4 2 9 0l100-37q4-2 4-5v-4Z" fill="url(#lip)" stroke="#5f879d"/>
+  <g transform="matrix(1 -.368 .96 .52 21 123)">
+    <rect width="109" height="68" rx="4" fill="url(#keys)" stroke="#8ebacb" stroke-width="1.25"/>
+    <rect x="5" y="5" width="99" height="37" rx="2.5" fill="#192d49" stroke="#90b3bd"/>
+    <rect x="7.5" y="6.8" width="94" height="33" fill="url(#keyboard)"/>
+    <rect x="32" y="34" width="42" height="5.5" rx="1" fill="#0b1c2a" stroke="#789097" stroke-width=".65"/>
+    <rect x="37" y="45" width="35" height="18" rx="1.6" fill="#5b768f" stroke="#283c54"/>
+    <path d="M44 67h20" stroke="#bce3e6" stroke-width="1.5"/>
+  </g>
+  <path d="m34 133 8 4m4 2 9 5" stroke="#031e2c" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="m93 161 20-7" stroke="#62fdda" stroke-width="1.35"/>
+</svg>

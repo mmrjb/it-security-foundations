@@ -1,0 +1,86 @@
+---
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, FileText } from 'lucide-react';
+import type { InferGetStaticPropsType } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import { getLessons, lessonsUrl } from '../../lib/lessons';
+import '../../styles/lessons.css';
+
+export function getStaticPaths() {
+  const lessons = getLessons();
+  return lessons.map((lesson, i) => ({
+    params: { slug: lesson.slug },
+    props: { lesson, previous: lessons[i - 1], next: lessons[i + 1] },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { lesson, previous, next } = Astro.props;
+const sourceUrl = `https://github.com/mmrjb/it-security-foundations/blob/main/01-networking/${lesson.slug}.md`;
+---
+
+<Layout title={lesson.title} description={lesson.summary} active="lessons">
+  <main id="main" class="wrap lesson-reader">
+    <header class="lesson-trail">
+      <nav aria-label="Breadcrumb">
+        <a href={lessonsUrl}>Lessons</a>
+        <ChevronRight size={15} aria-hidden="true" />
+        <span aria-current="page">Lesson {lesson.number}</span>
+      </nav>
+      <a href={sourceUrl}><FileText size={16} aria-hidden="true" /> View source</a>
+    </header>
+    <div class="lesson-columns">
+      <article>
+        <h1>{lesson.title}</h1>
+        <details class="mobile-outline">
+          <summary>On this page <ChevronDown size={18} aria-hidden="true" /></summary>
+          <nav aria-label="Lesson sections">
+            {lesson.sections.map(section => <a href={`#${section.id}`}>{section.title}</a>)}
+          </nav>
+        </details>
+        <div class="lesson-content" set:html={lesson.html} />
+        <nav class="lesson-nav" aria-label="Continue learning">
+          <a href={previous?.url ?? lessonsUrl}>
+            <ArrowLeft size={17} aria-hidden="true" />
+            <span>{previous?.subject ?? 'All lessons'}</span>
+          </a>
+          <a href={next?.url ?? import.meta.env.BASE_URL}>
+            <span>{next?.subject ?? 'Protocol lab'}</span>
+            <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        </nav>
+      </article>
+      <aside class="lesson-outline">
+        <h2>On this page</h2>
+        <nav aria-label="Lesson sections">
+          {lesson.sections.map(section => <a href={`#${section.id}`}>{section.title}</a>)}
+        </nav>
+      </aside>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const sections = [...document.querySelectorAll('.lesson-content h2')];
+  const links = [...document.querySelectorAll('.lesson-outline a')];
+  let current = -1;
+  function showCurrentSection() {
+    const index = Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= 130));
+    if (current === index) return;
+    links[current]?.removeAttribute('aria-current');
+    links[index]?.setAttribute('aria-current', 'location');
+    current = index;
+  }
+  showCurrentSection();
+  window.addEventListener('scroll', showCurrentSection, { passive: true });
+
+  // Keep the keyboard stop and scrolling hint only when columns extend offscreen.
+  const tableObserver = new ResizeObserver(entries => {
+    requestAnimationFrame(() => {
+      for (const { target } of entries) {
+        if (target.scrollWidth > target.clientWidth) target.setAttribute('tabindex', '0');
+        else target.removeAttribute('tabindex');
+      }
+    });
+  });
+  document.querySelectorAll('.lesson-table').forEach(table => tableObserver.observe(table));
+</script>

@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Lab from '../components/Lab';
+import { steps } from '../lib/protocol';
+import '../styles/lab.css';
+---
+<Layout title="How a website opens" active="lab">
+  <main id="main" class="wrap lab">
+    <Lab client:load />
+    <noscript>
+      <style is:inline>.lab-frame, .scenario, .examine { display: none; }</style>
+      <h2>Follow the request</h2>
+      <ol>{steps.map(step => <li><b>{step.title}</b><p>{step.explanation}</p></li>)}</ol>
+    </noscript>
+  </main>
+</Layout>

@@ -80,7 +80,8 @@ body:has(.expanded) { overflow-y: hidden; }
 .index-label .fail { background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger); }
 .explain h2 { font-size: 26px; line-height: 1.22; margin-block: var(--space-md) var(--space-xs); }
 .explain p { font-size: 16px; line-height: 1.65; color: var(--soft); max-width: 52ch; }
-.lab-link { color: var(--accent); text-decoration: none; font-size: 14px; gap: var(--space-xs); font-weight: 560; align-self: flex-start; min-height: 32px; }
+.lab-links { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); }
+.lab-link { color: var(--accent); text-decoration: none; font-size: 14px; gap: var(--space-xs); font-weight: 560; align-self: flex-start; min-height: 44px; }
 .lab-link:hover { text-decoration: underline; }
 .inspector { padding: 0 28px var(--space-md); min-height: 259px; }
 .inspect-switch { gap: var(--space-lg); border-bottom: 1px solid var(--line); }

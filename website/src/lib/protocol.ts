@@ -216,36 +216,3 @@ export const scenarios: Record<string, { label: string; steps: Step[] }> = {
     ],
   },
 };
-
-export const questions: { prompt: string; choices: string[]; correct: number; explanation: string }[] = [
-  {
-    prompt: 'What does the browser learn from the DNS A record?',
-    choices: ['The server’s HTTPS port', 'The server’s IPv4 address', 'The home page’s HTML'],
-    correct: 1,
-    explanation: 'An A record maps a name to an IPv4 address. The browser uses that address to reach the server.',
-  },
-  {
-    prompt: 'The server sends SYN-ACK. What does your computer send to finish the TCP handshake?',
-    choices: ['ACK', 'SYN', 'ServerHello'],
-    correct: 0,
-    explanation: 'The final ACK confirms receipt of the server’s SYN. Both sides have now acknowledged each other’s starting sequence number.',
-  },
-  {
-    prompt: 'TCP is connected, but the site’s certificate has expired. Where does this request stop?',
-    choices: ['During DNS lookup', 'After the HTTP response', 'During the TLS handshake'],
-    correct: 2,
-    explanation: 'The browser checks the certificate during TLS. In this example it ends the handshake before sending GET.',
-  },
-  {
-    prompt: 'Which message asks for the home page?',
-    choices: ['ClientHello', 'GET / HTTP/1.1', 'HTTP/1.1 200 OK'],
-    correct: 1,
-    explanation: 'GET is the HTTP method and / is the path. The browser sends the request through the encrypted connection.',
-  },
-  {
-    prompt: 'The server returned 200 OK for the HTML. Why might the browser send more requests?',
-    choices: ['To fetch linked images and styles', 'To repeat the TCP handshake for every byte', 'To confirm the DNS record'],
-    correct: 0,
-    explanation: 'A successful response covers the requested resource. The HTML can point to more files the browser needs to display the page.',
-  },
-];

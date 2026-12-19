@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import GithubSlugger from 'github-slugger';
 import { marked, Renderer, type Tokens } from 'marked';
+import { questionBank } from './questions';
 import { walkthroughs } from './walkthroughs.mjs';
 
 const source = resolve(process.cwd(), '../01-networking');
@@ -10,6 +11,7 @@ export const lessonsUrl = `${base}lessons/`;
 
 // Keep the Markdown useful on GitHub as well as under the Pages project path.
 function siteLink(href: string) {
+  if (href === 'https://mmrjb.github.io/it-security-foundations/') return base;
   const path = href.replace(/^\.\//, '');
   if (path.startsWith('assets/')) return `${base}assets/networking/${path.slice(7)}`;
   if (/^README\.md(?:#.*)?$/i.test(path)) return lessonsUrl;
@@ -102,6 +104,7 @@ function readLesson(filename: string) {
     slug, title, subject, summary, html,
     number: slug.split('-')[0],
     url: `${lessonsUrl}${slug}/`,
+    quizUrl: questionBank[slug]?.length ? `${base}quiz/?topic=${slug}` : null,
     sections: renderer.sections,
     animations: renderer.animations,
   };

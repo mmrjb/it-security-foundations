@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, CircleCheck, CircleX, RotateCcw, Trophy, X } from 'lucide-react';
-import { questions } from '../lib/protocol';
+import { Check, ChevronDown, CircleCheck, CircleX, RotateCcw, Shuffle, Trophy, X } from 'lucide-react';
+import { drawRound, type Topic } from '../lib/quiz';
 
-const bestKey = 'packetpath.quiz.web-request.best.v1';
-const total = questions.length;
+function bestKey(scope: string) {
+  // Preserve scores from the original five-question web request quiz.
+  return 'packetpath.quiz.' + (scope === 'lab' ? 'web-request' : scope) + '.best.v1';
+}
 
-function readBest() {
+function readBest(scope: string, total: number) {
   try {
-    const saved = localStorage.getItem(bestKey);
+    const saved = localStorage.getItem(bestKey(scope));
     const value = Number(saved);
     if (saved && Number.isInteger(value) && value >= 0 && value <= total) return value;
   } catch {
@@ -16,10 +18,25 @@ function readBest() {
   return null;
 }
 
-export default function Quiz() {
+function previousPrompts(scope: string): string[] {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('packetpath.last.' + scope) ?? '[]');
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+export default function Quiz({ topics }: { topics: Topic[] }) {
+  const [scope, setScope] = useState(() => {
+    const id = new URLSearchParams(location.search).get('topic');
+    return topics.find(topic => topic.id === id)?.id ?? 'mixed';
+  });
+  const [questions, setQuestions] = useState(() => drawRound(topics, scope, previousPrompts(scope)));
+  const total = questions.length;
   const [answers, setAnswers] = useState<number[]>([]);
   const [index, setIndex] = useState(0);
-  const [best, setBest] = useState<number | null>(null);
+  const [best, setBest] = useState(() => readBest(scope, total));
   const title = useRef<HTMLHeadingElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const question = questions[index];
@@ -29,7 +46,13 @@ export default function Quiz() {
   const finished = index === total;
   const isRight = answered && chosen === question.correct;
 
-  useEffect(() => { setBest(readBest()); }, []);
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('packetpath.last.' + scope, JSON.stringify(questions.map(q => q.prompt)));
+    } catch {
+      // Retrying still works without browser storage.
+    }
+  }, [scope, questions]);
   useEffect(() => {
     if (answered) feedback.current?.scrollIntoView({ block: 'nearest' });
   }, [answered]);
@@ -39,10 +62,10 @@ export default function Quiz() {
     setAnswers([...answers, answer]);
     if (index === total - 1) {
       const result = score + Number(answer === question.correct);
-      const record = Math.max(best ?? 0, readBest() ?? 0, result);
+      const record = Math.max(best ?? 0, readBest(scope, total) ?? 0, result);
       setBest(record);
       try {
-        localStorage.setItem(bestKey, String(record));
+        localStorage.setItem(bestKey(scope), String(record));
       } catch {
         // Keep the score for this session if storage is unavailable.
       }
@@ -50,26 +73,60 @@ export default function Quiz() {
   }
 
   function advance() {
-    if (finished) setAnswers([]);
-    setIndex(finished ? 0 : index + 1);
+    setIndex(index + 1);
     requestAnimationFrame(() => title.current?.focus());
+  }
+
+  function startRound(next: string) {
+    const retry = scope === next;
+    const previous = retry ? questions.map(item => item.prompt) : previousPrompts(next);
+    const round = drawRound(topics, next, previous);
+    setScope(next);
+    setQuestions(round);
+    setIndex(0);
+    setAnswers([]);
+    if (retry) {
+      requestAnimationFrame(() => title.current?.focus());
+    } else {
+      setBest(readBest(next, round.length));
+      const url = new URL(location.href);
+      if (next === 'mixed') url.searchParams.delete('topic');
+      else url.searchParams.set('topic', next);
+      history.replaceState(history.state, '', url);
+    }
   }
 
   return (
     <>
       <header className="quiz-heading">
-        <h1>Web request quiz</h1>
+        <h1>Practice quiz</h1>
         {best !== null && (
           <span className="quiz-best"><Trophy size={17} aria-hidden />Best score {best}/{total}</span>
         )}
       </header>
+      <div className="quiz-tools">
+        <label className="quiz-picker">
+          <select aria-label="Quiz topic" value={scope} onChange={event => startRound(event.target.value)}>
+            <option value="mixed">Mixed practice</option>
+            {topics.map(topic => <option key={topic.id} value={topic.id}>{topic.label}</option>)}
+          </select>
+          <ChevronDown size={18} aria-hidden />
+        </label>
+        <button type="button" className="quiz-shuffle" onClick={() => startRound(scope)}>
+          <Shuffle size={17} aria-hidden />New round
+        </button>
+      </div>
+      <p className="quiz-description">
+        {scope === 'mixed' ? 'One question from each lesson and the protocol lab.'
+          : total + ' random questions from this ' + (scope === 'lab' ? 'lab.' : 'lesson.')}
+      </p>
       <section className="quiz-panel" aria-labelledby="quiz-prompt">
         {finished ? (
           <>
             <h2 id="quiz-prompt" ref={title} tabIndex={-1}>You got {score} out of {total} correct</h2>
             <p className="quiz-intro">
               {score === total
-                ? 'You traced the request from the DNS lookup to the page loading.'
+                ? 'Perfect score! Try a fresh set of questions or choose another topic.'
                 : 'Review the answers you missed, then try the quiz again.'}
             </p>
             {questions.map((item, i) => answers[i] !== item.correct && (
@@ -77,9 +134,10 @@ export default function Quiz() {
                 <h3>{item.prompt}</h3>
                 <p><CircleCheck size={18} aria-hidden />{item.choices[item.correct]}</p>
                 <p>{item.explanation}</p>
+                <a href={item.topic.url}>Review {item.topic.label}</a>
               </div>
             ))}
-            <button type="button" className="quiz-next" onClick={advance}>
+            <button type="button" className="quiz-next" onClick={() => startRound(scope)}>
               <RotateCcw size={17} aria-hidden />Try again
             </button>
           </>
@@ -96,6 +154,7 @@ export default function Quiz() {
                   : i === index ? 'current' : 'upcoming'} />
               ))}
             </div>
+            {scope === 'mixed' && <span className="quiz-source">{question.topic.label}</span>}
             <h2 id="quiz-prompt" ref={title} tabIndex={-1}>{question.prompt}</h2>
             <div className="quiz-options" role="group" aria-labelledby="quiz-prompt">
               {question.choices.map((choice, i) => {

@@ -115,6 +115,69 @@ function membership(i) {
     text(400,348,i>=2 ? 'Range .'+net+' – .'+(net+63) : 'Last octet in binary',23,dim);
 }
 
+// A fixed arrowhead keeps the message direction visible even on a paused frame.
+function dnsArrow([[from,y],[to]], color) {
+  const d = Math.sign(to-from);
+  const tip = to+24*d;
+  return path(`M ${from-14*d} ${y} H ${tip} m ${-12*d} -11 L ${tip} ${y} l ${-12*d} 11`,color,4);
+}
+
+// Keep the resolver at the centre. Each referral comes back to it before the
+// next query goes out, so the servers never appear to forward the request.
+const dnsPaths = [
+  [[160,192],[250,192]],
+  [[480,106],[562,106]], [[562,106],[480,106]],
+  [[480,192],[562,192]], [[562,192],[480,192]],
+  [[480,278],[562,278]], [[562,278],[480,278]],
+  [[250,192],[160,192]],
+];
+
+function dnsResolution(i, packet) {
+  const peers = [['Root server'],['.com server'],['Authoritative','for example.com']];
+  const peer = Math.floor((i-1)/2);
+  const color = i>=6 ? mint : (i===2 || i===4) ? violet : blue;
+  const client = i===0 || i===7 ? color : dim;
+  let out = path('M 130 192 H 280 M 450 106 H 592 M 450 192 H 592 M 450 278 H 592');
+  out += rect(25,160,105,64,panel,client)+text(77,200,'Client',24,client,700);
+  out += rect(280,74,170,237,panel,color);
+  out += text(365,184,'Recursive',25,color,700)+text(365,215,'resolver',25,color,700);
+  for (const [j,[name,zone]] of peers.entries()) {
+    const y = 106+86*j, c = peer===j ? color : dim;
+    out += rect(592,y-34,186,68,panel,c);
+    out += text(685,y+(zone ? -5 : 8),name,23,c,700);
+    if (zone) out += text(685,y+22,zone,21,c);
+  }
+  const messages = ['What is the IPv4 address of example.com?','Which servers handle .com?',
+    'Referral to the .com name servers','Which servers handle example.com?',
+    'Referral to the example.com name servers','What is the A record for example.com?',
+    'example.com   A   203.0.113.80','example.com   A   203.0.113.80'];
+  return out+dnsArrow(dnsPaths[i],color)+packet+text(400,355,messages[i],25,color,700);
+}
+
+const cachePaths = {
+  0: [[568,301],[516,301]],
+  1: [[284,301],[221,301]],
+  3: [[516,301],[568,301]],
+};
+
+function dnsCache(i, packet) {
+  const remaining = [300,180,0,0][i];
+  const color = remaining ? mint : gold;
+  let out = text(30,104,'example.com   A',25,ink,700,'start');
+  out += text(770,104,remaining ? '203.0.113.80' : 'Expired',25,color,700,'end');
+  out += rect(30,126,740,35,panel,line,6);
+  if (remaining) out += rect(30,126,740*remaining/300,35,mint,mint,6);
+  out += text(30,205,['0 s elapsed','120 s elapsed','300 s elapsed','Next request'][i],25,dim,600,'start');
+  out += text(770,205,'TTL remaining   '+remaining+' s',25,color,700,'end');
+  out += path('M 190 301 H 610');
+  out += device(109,301,'Client',i===1 ? mint : dim);
+  out += device(400,301,'Resolver',color);
+  const server = i===0 || i===3 ? blue : dim;
+  out += rect(601,263,178,76,panel,server);
+  out += text(690,296,'Authoritative',23,server,700)+text(690,324,'server',23,server,700);
+  return out+(cachePaths[i] ? dnsArrow(cachePaths[i],i===1 ? mint : blue)+packet : '');
+}
+
 export const walkthroughs = {
   'web-request-journey': {
     label: 'Follow a web request',
@@ -187,6 +250,32 @@ export const walkthroughs = {
       ['Clear the six host bits','The remaining one bit has a value of 64.'],
       ['Compare .100 with .70','Both use the .64/26 network and can talk locally.'],
       ['Compare .130 with .70','The .128/26 network needs a routed path.'],
+    ],
+  },
+  'dns-resolution': {
+    label: 'Follow a DNS lookup',
+    draw: dnsResolution,
+    paths: dnsPaths,
+    steps: [
+      ['Ask for an IPv4 address','The client asks its resolver for example.com’s A record.'],
+      ['Start at the root','With an empty cache, the resolver asks a root server.'],
+      ['Read the first referral','The root lists name servers for the .com zone.'],
+      ['Ask a .com name server','The resolver follows the referral to a .com server.'],
+      ['Read the second referral','The reply lists name servers for example.com.'],
+      ['Ask the authoritative server','The resolver asks a server for the example.com zone.'],
+      ['Receive the A record','The example IPv4 address is 203.0.113.80.'],
+      ['Reply to the client','The resolver returns the IPv4 address to the client.'],
+    ],
+  },
+  'dns-cache': {
+    label: 'Watch a DNS cache entry expire',
+    draw: dnsCache,
+    paths: cachePaths,
+    steps: [
+      ['Cache the answer','The resolver stores the A record with a 300 s TTL.'],
+      ['Answer from cache','After 120 seconds, the reply carries a TTL of 180 s.'],
+      ['Reach the expiry time','At 300 seconds the cached A record expires.'],
+      ['Look up the address again','The resolver uses a cached referral for a fresh lookup.'],
     ],
   },
 };

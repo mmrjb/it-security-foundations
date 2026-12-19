@@ -170,8 +170,12 @@ export default function Lab() {
           <h2>{step.title}</h2>
           <p>{step.explanation}</p>
         </div>
-        {last && !step.failure ? <a className="lab-link" href={base+'quiz/'}><ListTree size={17}/>Take the quiz</a>
-          : <a className="lab-link" href={base+'lessons/01-osi-and-tcp-ip/'}><BookOpen size={17}/>How a web request travels</a>}
+        <div className="lab-links">
+          {step.stage === 'DNS'
+            ? <a className="lab-link" href={base+'lessons/04-dns-resolution/'}><BookOpen size={17}/>DNS resolution</a>
+            : <a className="lab-link" href={base+'lessons/01-osi-and-tcp-ip/'}><BookOpen size={17}/>How a web request travels</a>}
+          <a className="lab-link" href={base+'quiz/?topic=lab'}><ListTree size={17}/>Take lab quiz</a>
+        </div>
       </section>
       <Inspector step={step}/>
     </div>

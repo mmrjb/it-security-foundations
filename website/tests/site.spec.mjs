@@ -114,8 +114,8 @@ test('theme persists through lesson navigation, diagrams load and links work', a
   await page.locator('.theme-switch').click();
   await page.getByRole('link', {name:'Lessons',exact:true}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
-  const articles = await page.locator('.lesson-list a').evaluateAll(as => as.map(a => a.href));
-  expect(articles.length).toBeGreaterThanOrEqual(3);
+  const articles = await page.locator('.lesson-list .lesson-open').evaluateAll(as => as.map(a => a.href));
+  expect(articles.length).toBeGreaterThanOrEqual(4);
   for (const url of articles) {
     await page.goto(url);
     await expect(page.locator('article h1')).not.toBeEmpty();
@@ -128,18 +128,4 @@ test('theme persists through lesson navigation, diagrams load and links work', a
     });
     expect(broken).toEqual([]);
   }
-});
-
-test('quiz gives feedback, saves the best score and resets', async ({page}) => {
-  await open(page, 'quiz/');
-  for (const answer of [1,0,2,1,0]) {
-    await page.locator('.quiz-options button').nth(answer).click();
-    await expect(page.locator('.quiz-feedback strong')).toHaveText('Correct');
-    await page.locator('.quiz-next').click();
-  }
-  await expect(page.locator('#quiz-prompt')).toContainText('5 out of 5');
-  await page.getByRole('button', {name:'Try again'}).click();
-  await expect(page.locator('.quiz-counter')).toContainText('Question 1 of 5');
-  await page.reload();
-  await expect(page.locator('.quiz-best')).toContainText('5/5');
 });

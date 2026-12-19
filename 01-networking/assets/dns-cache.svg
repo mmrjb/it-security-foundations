@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1234" viewBox="0 0 1500 1234" role="img" aria-labelledby="title description" font-family="Arial, sans-serif">
+<title id="title">How long can a resolver reuse a DNS answer?</title>
+<desc id="description">At 0 seconds the resolver caches the A record for example.com with a TTL of 300 seconds. After 120 seconds, the resolver replies from its cache with 180 seconds left. The record expires at 300 seconds. The next request triggers a new lookup.</desc>
+<rect x="0" y="0" width="1500" height="1234" rx="0" fill="#f8fafc" stroke="#f8fafc" stroke-width="2"/>
+<text x="64" y="68" font-size="42" fill="#0f172a" font-weight="700" text-anchor="start">How long can a resolver reuse a DNS answer?</text>
+<text x="64" y="115" font-size="26" fill="#475569" font-weight="400" text-anchor="start">The time to live (TTL) sets how long the resolver can reuse this record in the example.</text>
+<rect x="64" y="157" width="1372" height="110" rx="14" fill="#e8f0ff" stroke="#93c5fd" stroke-width="2"/>
+<text x="96" y="195" font-size="22" fill="#1d4ed8" font-weight="600" text-anchor="start">Domain name</text>
+<text x="96" y="240" font-size="31" fill="#0f172a" font-weight="700" text-anchor="start">example.com</text>
+<text x="468" y="195" font-size="22" fill="#1d4ed8" font-weight="600" text-anchor="start">Record type</text>
+<text x="468" y="240" font-size="31" fill="#0f172a" font-weight="700" text-anchor="start">A</text>
+<text x="738" y="195" font-size="22" fill="#1d4ed8" font-weight="600" text-anchor="start">Example IPv4 address</text>
+<text x="738" y="240" font-size="31" fill="#0f172a" font-weight="700" text-anchor="start">203.0.113.80</text>
+<text x="1182" y="195" font-size="22" fill="#1d4ed8" font-weight="600" text-anchor="start">Original TTL</text>
+<text x="1182" y="240" font-size="31" fill="#0f172a" font-weight="700" text-anchor="start">300 s</text>
+<text x="64" y="337" font-size="23" fill="#475569" font-weight="600" text-anchor="start">Elapsed time</text>
+<text x="315" y="337" font-size="23" fill="#475569" font-weight="600" text-anchor="start">Time left on the cached A record</text>
+<path d="M 64 364 L 1436 364" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64" y="417" font-size="33" fill="#0f172a" font-weight="700" text-anchor="start">0 s</text>
+<text x="315" y="417" font-size="28" fill="#0f172a" font-weight="700" text-anchor="start">Cache the reply</text>
+<text x="1436" y="417" font-size="28" fill="#047857" font-weight="700" text-anchor="end">300 s left</text>
+<rect x="315" y="442" width="1120" height="27" rx="6" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="315" y="442" width="1120" height="27" rx="6" fill="#047857" stroke="#047857" stroke-width="2"/>
+<text x="315" y="516" font-size="24" fill="#334155" font-weight="400" text-anchor="start">The resolver stores the address. It can reuse it for the next 300 seconds.</text>
+<path d="M 64 556 L 1436 556" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64" y="609" font-size="33" fill="#0f172a" font-weight="700" text-anchor="start">120 s</text>
+<text x="315" y="609" font-size="28" fill="#0f172a" font-weight="700" text-anchor="start">Answer from cache</text>
+<text x="1436" y="609" font-size="28" fill="#047857" font-weight="700" text-anchor="end">180 s left</text>
+<rect x="315" y="634" width="1120" height="27" rx="6" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="315" y="634" width="672" height="27" rx="6" fill="#047857" stroke="#047857" stroke-width="2"/>
+<text x="315" y="708" font-size="24" fill="#334155" font-weight="400" text-anchor="start">The client gets 203.0.113.80 with a TTL of 180 seconds. The timer keeps counting down.</text>
+<path d="M 64 748 L 1436 748" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64" y="801" font-size="33" fill="#0f172a" font-weight="700" text-anchor="start">300 s</text>
+<text x="315" y="801" font-size="28" fill="#0f172a" font-weight="700" text-anchor="start">The record expires</text>
+<text x="1436" y="801" font-size="28" fill="#92400e" font-weight="700" text-anchor="end">0 s left</text>
+<rect x="315" y="826" width="1120" height="27" rx="6" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+<text x="315" y="900" font-size="24" fill="#334155" font-weight="400" text-anchor="start">The resolver can no longer use this entry as a fresh answer.</text>
+<rect x="64" y="947" width="1372" height="134" rx="14" fill="#fff3da" stroke="#fcd34d" stroke-width="2"/>
+<text x="96" y="995" font-size="30" fill="#92400e" font-weight="700" text-anchor="start">The next request triggers a fresh lookup</text>
+<text x="96" y="1041" font-size="25" fill="#334155" font-weight="400" text-anchor="start">A still-valid referral lets the resolver go straight to an authoritative server for example.com.</text>
+<text x="64" y="1140" font-size="26" fill="#0f172a" font-weight="700" text-anchor="start">Remaining TTL at 120 seconds</text>
+<text x="510" y="1140" font-size="26" fill="#047857" font-weight="700" text-anchor="start">300 s − 120 s = 180 s</text>
+<text x="64" y="1188" font-size="24" fill="#475569" font-weight="400" text-anchor="start">The next answer can contain the same address or a different one.</text>
+</svg>

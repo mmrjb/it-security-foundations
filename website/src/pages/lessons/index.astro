@@ -1,11 +1,11 @@
 ---
-import { ArrowRight, ChevronRight, Route } from 'lucide-react';
+import { ArrowRight, ChevronRight, ListChecks, Route } from 'lucide-react';
 import Layout from '../../layouts/Layout.astro';
 import { getLessons } from '../../lib/lessons';
 import '../../styles/lessons.css';
 
 const lessons = getLessons();
-const description = 'Start with a web request, then see how addresses and subnets guide packets.';
+const description = 'Follow a web request through DNS, IP addressing and routing. Take a quiz after each lesson.';
 ---
 
 <Layout title="Networking lessons" description={description} active="lessons">
@@ -17,7 +17,7 @@ const description = 'Start with a web request, then see how addresses and subnet
     <ol class="lesson-list" role="list">
       {lessons.map(lesson => (
         <li>
-          <a href={lesson.url}>
+          <a class="lesson-open" href={lesson.url}>
             <span class="lesson-number">{lesson.number}</span>
             <div>
               <h2>{lesson.subject}</h2>
@@ -26,6 +26,11 @@ const description = 'Start with a web request, then see how addresses and subnet
             <span class="section-count">{lesson.sections.length} {lesson.sections.length === 1 ? 'section' : 'sections'}</span>
             <ChevronRight size={20} aria-hidden="true" />
           </a>
+          {lesson.quizUrl && (
+            <a class="lesson-quiz" href={lesson.quizUrl} aria-label={'Take quiz on ' + lesson.subject}>
+              <ListChecks size={18} aria-hidden="true" />Take quiz
+            </a>
+          )}
         </li>
       ))}
     </ol>

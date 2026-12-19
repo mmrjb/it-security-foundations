@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, CirclePlay, FileText } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, CirclePlay, FileText, ListChecks } from 'lucide-react';
 import type { InferGetStaticPropsType } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import { getLessons, lessonsUrl } from '../../lib/lessons';
@@ -32,10 +32,11 @@ const sourceUrl = `https://github.com/mmrjb/it-security-foundations/blob/main/01
     <div class="lesson-columns">
       <article>
         <h1>{lesson.title}</h1>
-        {lesson.animations.length > 0 && (
-          <nav class="animation-links" aria-label="Animations in this lesson">
+        {(lesson.animations.length > 0 || lesson.quizUrl) && (
+          <nav class="animation-links" aria-label="Animations and practice">
             {lesson.animations.map(({id, label}) =>
               <a href={'#walk-'+id}><CirclePlay size={18} aria-hidden="true"/>{label}</a>)}
+            {lesson.quizUrl && <a href={lesson.quizUrl}><ListChecks size={18} aria-hidden="true" />Take lesson quiz</a>}
           </nav>
         )}
         <details class="mobile-outline">
@@ -45,6 +46,11 @@ const sourceUrl = `https://github.com/mmrjb/it-security-foundations/blob/main/01
           </nav>
         </details>
         <div class="lesson-content" set:html={lesson.html} />
+        {lesson.quizUrl && (
+          <a class="lesson-quiz" href={lesson.quizUrl}>
+            <ListChecks size={18} aria-hidden="true" />Take the {lesson.subject} quiz
+          </a>
+        )}
         <nav class="lesson-nav" aria-label="Continue learning">
           <a href={previous?.url ?? lessonsUrl}>
             <ArrowLeft size={17} aria-hidden="true" />

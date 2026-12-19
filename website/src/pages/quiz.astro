@@ -1,16 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Quiz from '../components/Quiz';
+import { getLessons } from '../lib/lessons';
 import { BookOpen, Waypoints } from 'lucide-react';
 import '../styles/quiz.css';
 
 const base = import.meta.env.BASE_URL;
+const topics = getLessons().filter(lesson => lesson.quizUrl)
+  .map(lesson => ({id: lesson.slug, label: lesson.subject, url: lesson.url}));
+topics.push({id: 'lab', label: 'Protocol lab', url: base});
 ---
 
-<Layout title="Web request quiz" active="quiz">
+<Layout title="Practice quiz" description="Test yourself on a networking lesson, the protocol lab or a random mix of both." active="quiz">
   <main id="main" class="wrap">
     <div class="quiz">
-      <Quiz client:load />
+      <Quiz client:only="react" topics={topics} />
       <noscript>
         <p>Enable JavaScript for instant feedback, or review the networking lessons below.</p>
       </noscript>

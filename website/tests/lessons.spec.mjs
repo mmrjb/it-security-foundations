@@ -6,6 +6,7 @@ const lessons = [
   '01-osi-and-tcp-ip',
   '02-ipv4-addressing-and-gateways',
   '03-practical-ipv4-subnetting',
+  '04-dns-resolution',
 ];
 
 test('every lesson animation has a usable player, original diagram and animated GIF', async ({page,request}) => {
@@ -14,7 +15,7 @@ test('every lesson animation has a usable player, original diagram and animated 
   const visited = [];
   for (const slug of lessons) {
     await page.goto('lessons/'+slug+'/');
-    const links = page.locator('.animation-links a');
+    const links = page.locator('.animation-links a[href^="#"]');
     await expect(links).toHaveCount(2);
     for (const link of await links.all()) {
       await link.click();

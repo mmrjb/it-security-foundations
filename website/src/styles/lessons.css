@@ -21,8 +21,25 @@
   border-block: 1px solid var(--line);
   list-style: none;
 }
+.lesson-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.lesson-quiz {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--accent);
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 560;
+  font-size: .95rem;
+  padding-inline: var(--space-md);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  justify-self: start;
+}
+.lesson-quiz:hover { border-color: var(--accent); background: var(--tint); }
+.lesson-reader .lesson-quiz { margin-top: var(--space-lg); background: var(--tint); }
 .lesson-list li + li { border-top: 1px solid var(--line); }
-.lesson-list a, .lesson-lab {
+.lesson-open, .lesson-lab {
   display: grid;
   grid-template-columns: 2.25rem minmax(0, 1fr) auto auto;
   align-items: center;
@@ -56,11 +73,11 @@
   line-height: 1.5;
 }
 .section-count { font-variant-numeric: tabular-nums; font-size: .875rem; }
-.lesson-list a:hover, .lesson-lab:hover {
+.lesson-open:hover, .lesson-lab:hover {
   color: var(--accent);
   background: var(--raised);
 }
-.lesson-list a:is(:hover, :focus-visible) h2, .lesson-lab:is(:hover, :focus-visible) h2 {
+.lesson-open:is(:hover, :focus-visible) h2, .lesson-lab:is(:hover, :focus-visible) h2 {
   color: var(--accent);
 }
 
@@ -226,12 +243,14 @@
   .lessons-hub, .lesson-reader { padding-block: 28px 56px; }
   .lessons-hub > header h1, .lesson-columns h1 { font-size: 1.875rem; }
   .lesson-list { margin-top: var(--space-lg); }
-  .lesson-list a, .lesson-lab {
+  .lesson-open, .lesson-lab {
     grid-template-columns: 1.6rem minmax(0, 1fr) auto;
     gap: var(--space-sm);
     padding: 20px 0;
   }
-  .lesson-list a { align-items: start; }
+  .lesson-list li { grid-template-columns: 1fr; }
+  .lesson-open { align-items: start; padding-bottom: var(--space-xs); }
+  .lesson-list .lesson-quiz { margin: 0 0 var(--space-md) calc(1.6rem + var(--space-sm)); }
   .lesson-lab { padding: var(--space-md); }
   .section-count { font-variant-numeric: tabular-nums; display: none; }
   .lesson-list h2, .lesson-lab h2 { font-size: 1.15rem; }

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1300" viewBox="0 0 1500 1300" role="img" aria-labelledby="title description" font-family="Arial, sans-serif">
+<title id="title">How a resolver finds the IPv4 address of example.com</title>
+<desc id="description">The client asks a recursive resolver for the A record. A root server refers the resolver to the .com name servers. A .com server refers it to the example.com name servers. An authoritative server replies with the example address 203.0.113.80, which the resolver returns to the client.</desc>
+<rect x="0" y="0" width="1500" height="1300" rx="0" fill="#f8fafc" stroke="#f8fafc" stroke-width="2"/>
+<text x="64" y="68" font-size="42" fill="#0f172a" font-weight="700" text-anchor="start">How a resolver finds the IPv4 address of example.com</text>
+<text x="64" y="115" font-size="26" fill="#475569" font-weight="400" text-anchor="start">The resolver starts with an empty cache. Read the messages from top to bottom.</text>
+<rect x="41" y="157" width="1418" height="886" rx="18" fill="#ffffff" stroke="#dce4ef" stroke-width="2"/>
+<path d="M 168 267 L 168 1015" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="8 8"/>
+<rect x="64" y="179" width="208" height="88" rx="12" fill="#e8f0ff" stroke="#93c5fd" stroke-width="2"/>
+<text x="168" y="215" font-size="26" fill="#1d4ed8" font-weight="700" text-anchor="middle">DNS</text>
+<text x="168" y="247" font-size="26" fill="#1d4ed8" font-weight="700" text-anchor="middle">client</text>
+<path d="M 480 267 L 480 1015" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="8 8"/>
+<rect x="350.5" y="179" width="259" height="88" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="480" y="215" font-size="26" fill="#0f172a" font-weight="700" text-anchor="middle">Recursive</text>
+<text x="480" y="247" font-size="26" fill="#0f172a" font-weight="700" text-anchor="middle">resolver</text>
+<path d="M 788 267 L 788 1015" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="8 8"/>
+<rect x="686.5" y="179" width="203" height="88" rx="12" fill="#f1ebff" stroke="#c4b5fd" stroke-width="2"/>
+<text x="788" y="215" font-size="26" fill="#6d28d9" font-weight="700" text-anchor="middle">Root</text>
+<text x="788" y="247" font-size="26" fill="#6d28d9" font-weight="700" text-anchor="middle">server</text>
+<path d="M 1042 267 L 1042 1015" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="8 8"/>
+<rect x="934" y="179" width="216" height="88" rx="12" fill="#f1ebff" stroke="#c4b5fd" stroke-width="2"/>
+<text x="1042" y="215" font-size="26" fill="#6d28d9" font-weight="700" text-anchor="middle">.com</text>
+<text x="1042" y="247" font-size="26" fill="#6d28d9" font-weight="700" text-anchor="middle">name server</text>
+<path d="M 1300 267 L 1300 1015" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="8 8"/>
+<rect x="1165" y="179" width="270" height="88" rx="12" fill="#e3f6ef" stroke="#6ee7b7" stroke-width="2"/>
+<text x="1300" y="215" font-size="26" fill="#047857" font-weight="700" text-anchor="middle">Authoritative for</text>
+<text x="1300" y="247" font-size="26" fill="#047857" font-weight="700" text-anchor="middle">example.com</text>
+<circle cx="97" cy="329" r="19" fill="#1d4ed8"/>
+<text x="97" y="337" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<text x="324" y="324" font-size="23" fill="#1d4ed8" font-weight="700" text-anchor="middle">A for example.com?</text>
+<path d="M 168 342 L 472 342" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+<path d="M 477 342 l -18 -10 v 20 Z" fill="#1d4ed8"/>
+<circle cx="168" cy="342" r="6" fill="#1d4ed8"/>
+<circle cx="97" cy="421" r="19" fill="#1d4ed8"/>
+<text x="97" y="429" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<text x="634" y="416" font-size="23" fill="#1d4ed8" font-weight="700" text-anchor="middle">Who serves .com?</text>
+<path d="M 480 434 L 780 434" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+<path d="M 785 434 l -18 -10 v 20 Z" fill="#1d4ed8"/>
+<circle cx="480" cy="434" r="6" fill="#1d4ed8"/>
+<circle cx="97" cy="513" r="19" fill="#6d28d9"/>
+<text x="97" y="521" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="634" y="508" font-size="23" fill="#6d28d9" font-weight="700" text-anchor="middle">.com name servers</text>
+<path d="M 788 526 L 488 526" fill="none" stroke="#6d28d9" stroke-width="4"/>
+<path d="M 483 526 l 18 -10 v 20 Z" fill="#6d28d9"/>
+<circle cx="788" cy="526" r="6" fill="#6d28d9"/>
+<circle cx="97" cy="605" r="19" fill="#1d4ed8"/>
+<text x="97" y="613" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
+<rect x="541" y="570" width="440" height="40" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="761" y="600" font-size="23" fill="#1d4ed8" font-weight="700" text-anchor="middle">Who serves example.com?</text>
+<path d="M 480 618 L 1034 618" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+<path d="M 1039 618 l -18 -10 v 20 Z" fill="#1d4ed8"/>
+<circle cx="480" cy="618" r="6" fill="#1d4ed8"/>
+<circle cx="97" cy="697" r="19" fill="#6d28d9"/>
+<text x="97" y="705" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">5</text>
+<rect x="541" y="662" width="440" height="40" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="761" y="692" font-size="23" fill="#6d28d9" font-weight="700" text-anchor="middle">Name servers for example.com</text>
+<path d="M 1042 710 L 488 710" fill="none" stroke="#6d28d9" stroke-width="4"/>
+<path d="M 483 710 l 18 -10 v 20 Z" fill="#6d28d9"/>
+<circle cx="1042" cy="710" r="6" fill="#6d28d9"/>
+<circle cx="97" cy="789" r="19" fill="#1d4ed8"/>
+<text x="97" y="797" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">6</text>
+<rect x="670" y="754" width="440" height="40" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="890" y="784" font-size="23" fill="#1d4ed8" font-weight="700" text-anchor="middle">What is the A record for example.com?</text>
+<path d="M 480 802 L 1292 802" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+<path d="M 1297 802 l -18 -10 v 20 Z" fill="#1d4ed8"/>
+<circle cx="480" cy="802" r="6" fill="#1d4ed8"/>
+<circle cx="97" cy="881" r="19" fill="#047857"/>
+<text x="97" y="889" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">7</text>
+<rect x="670" y="846" width="440" height="40" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="890" y="876" font-size="23" fill="#047857" font-weight="700" text-anchor="middle">example.com    A    203.0.113.80</text>
+<path d="M 1300 894 L 488 894" fill="none" stroke="#047857" stroke-width="4"/>
+<path d="M 483 894 l 18 -10 v 20 Z" fill="#047857"/>
+<circle cx="1300" cy="894" r="6" fill="#047857"/>
+<circle cx="97" cy="973" r="19" fill="#047857"/>
+<text x="97" y="981" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">8</text>
+<text x="324" y="968" font-size="23" fill="#047857" font-weight="700" text-anchor="middle">A    203.0.113.80</text>
+<path d="M 480 986 L 176 986" fill="none" stroke="#047857" stroke-width="4"/>
+<path d="M 171 986 l 18 -10 v 20 Z" fill="#047857"/>
+<circle cx="480" cy="986" r="6" fill="#047857"/>
+<text x="64" y="1101" font-size="25" fill="#1d4ed8" font-weight="700" text-anchor="start">Query</text>
+<text x="64" y="1140" font-size="24" fill="#334155" font-weight="400" text-anchor="start">A client or resolver asks</text>
+<text x="64" y="1173" font-size="24" fill="#334155" font-weight="400" text-anchor="start">a DNS question.</text>
+<text x="482" y="1101" font-size="25" fill="#6d28d9" font-weight="700" text-anchor="start">Referral</text>
+<text x="482" y="1140" font-size="24" fill="#334155" font-weight="400" text-anchor="start">A server names the next servers</text>
+<text x="482" y="1173" font-size="24" fill="#334155" font-weight="400" text-anchor="start">the resolver can ask.</text>
+<text x="986" y="1101" font-size="25" fill="#047857" font-weight="700" text-anchor="start">Answer</text>
+<text x="986" y="1140" font-size="24" fill="#334155" font-weight="400" text-anchor="start">The A record gives the client</text>
+<text x="986" y="1173" font-size="24" fill="#334155" font-weight="400" text-anchor="start">an IPv4 address.</text>
+<path d="M 64 1212 L 1436 1212" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64" y="1258" font-size="23" fill="#475569" font-weight="400" text-anchor="start">The questions are paraphrased. The address 203.0.113.80 is an example for this lesson.</text>
+</svg>

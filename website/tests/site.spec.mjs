@@ -40,6 +40,10 @@ test('playback moves the packet, pauses, resumes, stops on failure and replays',
   await expect.poll(x, {timeout: 2000}).toBeGreaterThan(start + 24);
   await page.locator('.play').click();
   await expect(page.locator('.play')).toHaveText('Play');
+  // Let the browser paint the last animation frame queued before the pause.
+  await page.evaluate(() => new Promise(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
   const paused = await x();
   await page.waitForTimeout(300);
   expect(await x()).toBeCloseTo(paused, 0);

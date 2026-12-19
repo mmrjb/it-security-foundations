@@ -1,6 +1,32 @@
 /* Hallmark · shape: app screen · theme: Console · scope: lab */
 /* Critique: Keep the packet route clear of address labels at every viewport. */
-.lab { padding-top: var(--space-xl); }
+.lab { padding-top: var(--space-lg); }
+.lab-switch {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs);
+  margin-bottom: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.lab-switch a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding-inline: var(--space-md);
+  min-height: 38px;
+  font-size: .925rem;
+  font-weight: 560;
+  text-decoration: none;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.lab-switch a:hover { color: var(--text); background: var(--hover); }
+.lab-switch a[aria-current] { color: var(--accent); background: var(--tint); }
 .lab-heading, .player, .options, .transport, .index-label, .index-label span, .inspect-switch, .inspect-switch button,
 .play, .url, .packet-tag, .lab-link, .timeline button > span:first-child { display: flex; align-items: center; }
 .lab-heading { justify-content: space-between; gap: var(--gap); margin-bottom: 28px; }
@@ -30,6 +56,16 @@ body:has(.expanded) { overflow-y: hidden; }
   user-select: none;
 }
 .network[data-error=true] { --signal: var(--danger); }
+/* Computed routes need the actual canvas size before they can be shown. */
+astro-island[ssr] .network [role="img"] { visibility: hidden; }
+astro-island[ssr] .network::after {
+  content: 'Loading diagram…';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
 .url { position:absolute; top:20px; left:22px; color: var(--soft); border-radius: 7px; background: var(--surface);
   border: 1px solid var(--line); padding: var(--space-xs) var(--space-sm); font: 475 13px/1.5 var(--mono); gap: var(--space-xs); z-index: 2; }
 .url svg { color: var(--muted); }
@@ -59,7 +95,7 @@ body:has(.expanded) { overflow-y: hidden; }
 .play { justify-content:center; gap: var(--space-xs); min-width: 101px; height: 43px; background: var(--accent); color: var(--color-accent-ink); border-radius: 10px; font-size:15px; font-weight: 660; }
 .play:hover { background: color-mix(in srgb, var(--accent) 84%, var(--text)); }
 .play svg { width: 16px; }
-.timeline { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); }
+.timeline { flex: 1; display: grid; gap: var(--space-sm); }
 .timeline button { display: flex; flex-direction: column; justify-content: center; gap: var(--space-xs); height: 46px; color: var(--muted); }
 .timeline button > span:first-child { font-size: 13px; font-weight: 570; gap: var(--space-xs); line-height: 1.3; }
 .timeline .visited, .timeline button:hover:enabled { color: var(--accent); }
@@ -67,8 +103,8 @@ body:has(.expanded) { overflow-y: hidden; }
 .segment { display: flex; height: 5px; width: 100%; gap: var(--space-2xs); border-radius: 4px; overflow: clip; }
 .segment i { flex: 1; background: var(--track); }
 .timeline button:hover:enabled .segment i, .timeline button[aria-current] .segment i { background: color-mix(in srgb, var(--accent) 29%, var(--track)); }
-.timeline button .segment i[data-done=true] { background: var(--accent); }
-.timeline button .segment i[data-error=true] { background: var(--danger); }
+.timeline button:enabled .segment i[data-done=true] { background: var(--accent); }
+.timeline button:enabled .segment i[data-error=true] { background: var(--danger); }
 .timeline button:disabled .segment { background: var(--track); }
 .options { gap: var(--space-sm); }
 .speed select { font-variant-numeric: tabular-nums; background: var(--raised); border-color: var(--field-edge); padding-left: var(--space-sm); padding-right: 28px; height: 36px; border-radius: 8px; }
@@ -125,7 +161,8 @@ body:has(.expanded) { overflow-y: hidden; }
   .examine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .lab { padding-top: 28px; }
+  .lab { padding-top: var(--space-md); }
+  .lab-switch { margin-bottom: var(--space-md); }
   .lab-heading { display: grid; gap: var(--space-md); margin-bottom: 20px; }
   .lab-heading h1 { font-size: 31px; }
   .lab-heading p { font-size: 15px; margin-top: var(--space-xs); }
@@ -148,6 +185,11 @@ body:has(.expanded) { overflow-y: hidden; }
 }
 @media (max-width: 440px) {
   .lab-heading h1 { font-size: 29px; }
+  .lab-switch { width: 100%; }
+  .lab-switch a { flex: 1; padding-inline: var(--space-2xs); font-size: 14px; }
+  .timeline { gap: var(--space-xs); }
+  .timeline button > span:first-child { font-size: 12px; gap: var(--space-2xs); }
+  .timeline button svg { display: none; }
 
   .explain, .inspector { padding-inline: var(--space-md); }
   .explain h2 { font-size: 23px; }

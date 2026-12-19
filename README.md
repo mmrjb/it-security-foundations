@@ -2,7 +2,7 @@
 
 IT fundamentals, cybersecurity interview preparation, and hands-on DevSecOps learning—notes, labs, and practical examples.
 
-[Open PacketPath](https://mmrjb.github.io/it-security-foundations/) to trace a web request, read the [networking lessons](https://mmrjb.github.io/it-security-foundations/lessons/) and [test your understanding](https://mmrjb.github.io/it-security-foundations/quiz/).
+[Open PacketPath](https://mmrjb.github.io/it-security-foundations/) to trace a web request, [follow a DHCP lease](https://mmrjb.github.io/it-security-foundations/labs/dhcp/), read the [networking lessons](https://mmrjb.github.io/it-security-foundations/lessons/) and [test your understanding](https://mmrjb.github.io/it-security-foundations/quiz/).
 
 ## Review categories
 

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, Box, Check, ChevronDown, CircleAlert, Layers, ListTree,
   Pause, Play, RotateCcw, SkipBack, SkipForward, SlidersHorizontal } from 'lucide-react';
-import { scenarios, type Stage, type Step } from '../lib/protocol';
+import { scenarios as webScenarios, type Stage, type Step } from '../lib/protocol';
+import { dhcpScenarios, type DhcpStep } from '../lib/dhcp';
+import DhcpDiagram from './DhcpDiagram';
 import Diagram from './Diagram';
 
 const base = import.meta.env.BASE_URL;
-const stages: Stage[] = ['DNS', 'TCP', 'TLS', 'HTTP'];
+const webStages: Stage[] = ['DNS', 'TCP', 'TLS', 'HTTP'];
 const protocols: Record<Stage, string> = {
   DNS: 'Domain Name System',
   TCP: 'Transmission Control Protocol',
@@ -22,8 +24,9 @@ const layers = [
   ['Physical', 'Signals carry the bits over a cable or through the air.'],
 ];
 
-function Inspector({ step }: {step: Step}) {
+function Inspector({ step }: {step: Step | DhcpStep}) {
   const [osi, showOsi] = useState(false);
+  const dhcp = 'delivery' in step;
   const layer = step.stage === 'TCP' ? 3 : step.stage === 'TLS' ? 1 : 0;
   return <section className="inspector" aria-label="Inspect the current step">
     <div className="inspect-switch" role="group" aria-label="Information to display">
@@ -33,17 +36,25 @@ function Inspector({ step }: {step: Step}) {
     {osi ? <div className="osi">
       <ol reversed>{layers.map(([name], i) =>
         <li key={name} aria-current={layer === i ? 'step' : undefined}>
-          <span>{7-i}</span>{name}{layer === i && <b>{step.stage}</b>}
+          <span>{7-i}</span>{name}{layer === i && <b>{dhcp ? 'DHCP' : step.stage}</b>}
         </li>)}
       </ol>
-      <p>{layers[layer][1]}</p>
+      <p>{dhcp ? 'DHCP defines the messages used to configure a device. It runs over UDP at the transport layer, using port 67 on the server and 68 on the client.' : layers[layer][1]}</p>
     </div> : <dl>{step.details.map(([name,value]) =>
       <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
     </dl>}
   </section>;
 }
 
-export default function Lab() {
+interface LabProps {
+  kind: 'web' | 'dhcp';
+  title: string;
+  description: string;
+}
+
+export default function Lab({ kind, title, description }: LabProps) {
+  const dhcp = kind === 'dhcp';
+  const scenarios = dhcp ? dhcpScenarios : webScenarios;
   const [scenario, setScenario] = useState('success');
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -54,6 +65,12 @@ export default function Lab() {
   const frame = useRef<HTMLElement>(null);
   const { steps } = scenarios[scenario];
   const step = steps[index];
+  const stages = dhcp ? steps.map(s => s.stage) : webStages;
+  const lesson = dhcp
+    ? ['02-ipv4-addressing-and-gateways', 'IPv4 addressing']
+    : step.stage === 'DNS'
+      ? ['04-dns-resolution', 'DNS resolution']
+      : ['01-osi-and-tcp-ip', 'How a web request travels'];
   const last = index === steps.length-1;
   const duration = 5000 / speed;
 
@@ -104,15 +121,17 @@ export default function Lab() {
     return () => document.removeEventListener('keydown', key);
   });
 
+  const playback = { track: index+'-'+revision, playing, duration, expanded, onExpand: expand, onComplete: advance };
+
   return <>
     <header className="lab-heading">
       <div>
-        <h1>How a website opens</h1>
-        <p>Follow a web request from DNS lookup to the first response.</p>
+        <h1>{title}</h1>
+        <p>{description}</p>
       </div>
       <label className="scenario">
         <SlidersHorizontal size={17} aria-hidden="true"/>
-        <select value={scenario} aria-label="Choose a request scenario" onChange={event => {
+        <select value={scenario} aria-label={dhcp ? 'Choose a DHCP scenario' : 'Choose a request scenario'} onChange={event => {
           setScenario(event.target.value);
           goTo(0);
         }}>
@@ -121,9 +140,11 @@ export default function Lab() {
         <ChevronDown size={16} aria-hidden="true"/>
       </label>
     </header>
-    <section ref={frame} className={'lab-frame'+(expanded ? ' expanded' : '')} aria-label="Interactive request diagram">
-      <Diagram track={index+'-'+revision} step={step} playing={playing} duration={duration}
-        expanded={expanded} onExpand={expand} onComplete={advance} />
+    <section ref={frame} className={'lab-frame'+(expanded ? ' expanded' : '')} aria-label={dhcp ? 'Interactive DHCP diagram' : 'Interactive request diagram'}>
+      {'delivery' in step
+        ? <DhcpDiagram {...playback} index={index} steps={dhcpScenarios[scenario].steps}/>
+        : <Diagram {...playback} step={step}/>}
+
       {expanded && <div className="caption" aria-live="polite"><strong>{step.title}</strong> {step.explanation}</div>}
       <div className="player">
         <div className="transport">
@@ -134,13 +155,14 @@ export default function Lab() {
           </button>
           <button className="icon-btn" disabled={last} onClick={() => goTo(index+1)} aria-label="Next step" title="Next step (→)"><SkipForward size={18}/></button>
         </div>
-        <div className="timeline" role="group" aria-label="Jump to protocol">
+        <div className="timeline" role="group" aria-label={dhcp ? 'Jump to DHCP message' : 'Jump to protocol'}
+          style={{gridTemplateColumns: 'repeat('+stages.length+', minmax(0, 1fr))'}}>
           {stages.map(stage => {
             const start = steps.findIndex(s => s.stage === stage);
             const current = step.stage === stage;
             return <button key={stage} disabled={start < 0} onClick={() => goTo(start)}
               aria-current={current ? 'step' : undefined} className={start >= 0 && start <= index ? 'visited' : ''}
-              title={start < 0 ? 'Unreachable in this scenario' : protocols[stage]}>
+              title={start < 0 ? 'Unreachable in this scenario' : dhcp ? steps[start].title : protocols[stage as Stage]}>
               <span>{stage}{start >= 0 && start < index && !current && <Check size={14}/>}</span>
               <span className="segment">
                 {steps.filter(s => s.stage === stage).map((s, i) =>
@@ -171,19 +193,11 @@ export default function Lab() {
           <p>{step.explanation}</p>
         </div>
         <div className="lab-links">
-          {step.stage === 'DNS'
-            ? <a className="lab-link" href={base+'lessons/04-dns-resolution/'}><BookOpen size={17}/>DNS resolution</a>
-            : <a className="lab-link" href={base+'lessons/01-osi-and-tcp-ip/'}><BookOpen size={17}/>How a web request travels</a>}
-          <a className="lab-link" href={base+'quiz/?topic=lab'}><ListTree size={17}/>Take lab quiz</a>
+          <a className="lab-link" href={base+'lessons/'+lesson[0]+'/'}><BookOpen size={17}/>{lesson[1]}</a>
+          <a className="lab-link" href={base+'quiz/?topic='+(dhcp ? 'dhcp' : 'lab')}><ListTree size={17}/>Take lab quiz</a>
         </div>
       </section>
       <Inspector step={step}/>
     </div>
-    <details className="notes">
-      <summary>About this simulation</summary>
-      <p>This example opens a new connection to example.com with no cached DNS answer. It uses IPv4, TCP port 443, TLS 1.3 and HTTP/1.1. The IP addresses are examples. No traffic is sent to these hosts.</p>
-      <p>Each step groups related messages, which can span several packets. HTTP details show what the endpoints can read after decryption. With a cached address, a reused connection or HTTP/3 over QUIC, the sequence changes.</p>
-      <p>Explore the specifications for <a href="https://www.rfc-editor.org/rfc/rfc1035#section-4">DNS</a>, <a href="https://www.rfc-editor.org/rfc/rfc9293#section-3.5">TCP</a>, <a href="https://www.rfc-editor.org/rfc/rfc8446#section-2">TLS</a> and <a href="https://www.rfc-editor.org/rfc/rfc9112#section-3">HTTP</a>.</p>
-    </details>
   </>;
 }

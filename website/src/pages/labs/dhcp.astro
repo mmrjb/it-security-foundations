@@ -1,0 +1,29 @@
+---
+import LabPage from '../../layouts/LabPage.astro';
+import '../../styles/dhcp.css';
+---
+
+<LabPage kind="dhcp" title="How a device gets an IP address"
+  description="See how Dynamic Host Configuration Protocol (DHCP) assigns an IPv4 address.">
+  <section class="lease-clock" aria-labelledby="lease-title">
+    <h2 id="lease-title">When does the lease expire?</h2>
+    <p>A lease lets your computer use an address for a limited time. Here’s what happens if the server stops replying after granting an eight-hour lease.</p>
+    <ol>
+      <li><time datetime="PT0H">0 hours</time><strong>Lease begins</strong>Use 192.0.2.10 after checking for conflicts.</li>
+      <li><time datetime="PT4H">4 hours</time><strong>Renew</strong>Ask the original server directly for more time.</li>
+      <li><time datetime="PT7H">7 hours</time><strong>Rebind</strong>Broadcast a request so another server can respond.</li>
+      <li><time datetime="PT8H">8 hours</time><strong>Lease expires</strong>Stop using the address and start discovery again.</li>
+    </ol>
+    <p>A successful renewal at hour four gives this computer a fresh eight hours, moving expiry to hour twelve.</p>
+    <p>Once the lease is active, <a href={import.meta.env.BASE_URL}>open the web request lab</a> to see the same computer use 192.0.2.10 to look up a website.</p>
+  </section>
+  <details class="notes">
+    <summary>About this simulation</summary>
+    <p>DHCP supplies network settings automatically. Remember the four setup messages as DORA, short for Discover, Offer, Request and Acknowledgment.</p>
+    <p>Read the diagram from top to bottom. Arrows track one computer and one DHCP server on the same local network. Broadcasts also reach other devices. The client asks for broadcast replies during setup. Once it has a lease, it can contact the server directly.</p>
+    <p>DHCP uses the User Datagram Protocol (UDP). The number after each address is a port, 68 on the client and 67 on the server. These are example addresses. Playback compresses the waiting time and sends no network traffic.</p>
+    <p>For a visual introduction, see <a href="https://www.youtube.com/watch?v=S43CFcpOZSI">DHCP Explained | Step by Step</a> by CertBros. For help tracing missing offers, see <a href="https://learn.microsoft.com/en-us/windows-server/troubleshoot/troubleshoot-dhcp-issue">Microsoft’s DHCP troubleshooting guide</a>.</p>
+    <p><a href="https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1">RFC 2131</a> describes the initial exchange and the <a href="https://www.rfc-editor.org/rfc/rfc2131.html#section-4.4.5">default renewal and rebinding times</a> used here. Servers can specify other times. <a href="https://www.rfc-editor.org/rfc/rfc2132.html">RFC 2132</a> defines options such as the subnet mask, router and DNS server.</p>
+    <p>References checked 19 December 2026.</p>
+  </details>
+</LabPage>

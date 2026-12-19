@@ -10,6 +10,8 @@ const lessons = [
 ];
 
 test('every lesson animation has a usable player, original diagram and animated GIF', async ({page,request}) => {
+  // This single test steps through all eight diagrams and decodes each animated GIF.
+  test.slow();
   await page.emulateMedia({ reducedMotion:'reduce' });
   await page.setViewportSize({width:375, height:800});
   const visited = [];

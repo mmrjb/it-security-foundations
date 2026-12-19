@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, CircleCheck, CircleX, RotateCcw, Shuffle, Trophy, X } from 'lucide-react';
 import { drawRound, type Topic } from '../lib/quiz';
 
-function bestKey(scope: string) {
+function bestKey(scope: string, total: number) {
+  // Mixed rounds grow when another topic is added. Only compare like-sized rounds.
+  if (scope === 'mixed') return 'packetpath.quiz.mixed.' + total + '.best.v1';
   // Preserve scores from the original five-question web request quiz.
   return 'packetpath.quiz.' + (scope === 'lab' ? 'web-request' : scope) + '.best.v1';
 }
 
 function readBest(scope: string, total: number) {
   try {
-    const saved = localStorage.getItem(bestKey(scope));
+    const saved = localStorage.getItem(bestKey(scope, total));
     const value = Number(saved);
     if (saved && Number.isInteger(value) && value >= 0 && value <= total) return value;
   } catch {
@@ -65,7 +67,7 @@ export default function Quiz({ topics }: { topics: Topic[] }) {
       const record = Math.max(best ?? 0, readBest(scope, total) ?? 0, result);
       setBest(record);
       try {
-        localStorage.setItem(bestKey(scope), String(record));
+        localStorage.setItem(bestKey(scope, total), String(record));
       } catch {
         // Keep the score for this session if storage is unavailable.
       }
@@ -117,8 +119,8 @@ export default function Quiz({ topics }: { topics: Topic[] }) {
         </button>
       </div>
       <p className="quiz-description">
-        {scope === 'mixed' ? 'One question from each lesson and the protocol lab.'
-          : total + ' random questions from this ' + (scope === 'lab' ? 'lab.' : 'lesson.')}
+        {scope === 'mixed' ? 'One question from each lesson and each protocol lab.'
+          : total + ' random questions from this ' + questions[0].topic.kind + '.'}
       </p>
       <section className="quiz-panel" aria-labelledby="quiz-prompt">
         {finished ? (

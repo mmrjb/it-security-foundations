@@ -2,6 +2,7 @@ import { questionBank, type Question } from './questions';
 
 export interface Topic {
   id: string;
+  kind: 'lesson' | 'lab';
   label: string;
   url: string;
 }

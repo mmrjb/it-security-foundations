@@ -1,0 +1,38 @@
+---
+import { Globe, Network } from 'lucide-react';
+import Layout from './Layout.astro';
+import Lab from '../components/Lab';
+import { steps as webSteps } from '../lib/protocol';
+import { dhcpSteps } from '../lib/dhcp';
+import '../styles/lab.css';
+
+interface Props {
+  kind: 'web' | 'dhcp';
+  title: string;
+  description: string;
+}
+
+const { kind, title, description } = Astro.props;
+const steps = kind === 'dhcp' ? dhcpSteps : webSteps;
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title={title} description={description} active="lab">
+  <main id="main" class="wrap lab">
+    <nav class="lab-switch" aria-label="Protocol labs">
+      <a href={base} aria-current={kind === 'web' ? 'page' : undefined}>
+        <Globe size={17} aria-hidden="true" />Web request
+      </a>
+      <a href={base+'labs/dhcp/'} aria-current={kind === 'dhcp' ? 'page' : undefined}>
+        <Network size={17} aria-hidden="true" />DHCP lease
+      </a>
+    </nav>
+    <Lab client:load kind={kind} title={title} description={description} />
+    <noscript>
+      <style is:inline>.lab-frame, .scenario, .examine { display: none; }</style>
+      <h2>{kind === 'dhcp' ? 'Follow a new lease' : 'Follow the request'}</h2>
+      <ol>{steps.map(step => <li><b>{step.packet} · {step.title}</b><p>{step.explanation}</p></li>)}</ol>
+    </noscript>
+    <slot />
+  </main>
+</Layout>

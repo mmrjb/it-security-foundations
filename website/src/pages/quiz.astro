@@ -2,24 +2,28 @@
 import Layout from '../layouts/Layout.astro';
 import Quiz from '../components/Quiz';
 import { getLessons } from '../lib/lessons';
+import type { Topic } from '../lib/quiz';
 import { BookOpen, Waypoints } from 'lucide-react';
 import '../styles/quiz.css';
 
 const base = import.meta.env.BASE_URL;
-const topics = getLessons().filter(lesson => lesson.quizUrl)
-  .map(lesson => ({id: lesson.slug, label: lesson.subject, url: lesson.url}));
-topics.push({id: 'lab', label: 'Protocol lab', url: base});
+const lessons = getLessons().filter(lesson => lesson.quizUrl)
+  .map<Topic>(lesson => ({id: lesson.slug, kind: 'lesson', label: lesson.subject, url: lesson.url}));
+const labs: Topic[] = [
+  {id: 'lab', kind: 'lab', label: 'Web request lab', url: base},
+  {id: 'dhcp', kind: 'lab', label: 'DHCP lab', url: base + 'labs/dhcp/'},
+];
 ---
 
-<Layout title="Practice quiz" description="Test yourself on a networking lesson, the protocol lab or a random mix of both." active="quiz">
+<Layout title="Practice quiz" description="Test yourself on a networking lesson, a protocol lab or a random mix of both." active="quiz">
   <main id="main" class="wrap">
     <div class="quiz">
-      <Quiz client:only="react" topics={topics} />
+      <Quiz client:only="react" topics={[...lessons, ...labs]} />
       <noscript>
         <p>Enable JavaScript for instant feedback, or review the networking lessons below.</p>
       </noscript>
       <nav class="quiz-study" aria-label="Study resources">
-        <a href={base}><Waypoints size={18} aria-hidden="true" />Protocol lab</a>
+        {labs.map(lab => <a href={lab.url}><Waypoints size={18} aria-hidden="true" />{lab.label}</a>)}
         <a href={base + 'lessons/'}><BookOpen size={18} aria-hidden="true" />Networking lessons</a>
       </nav>
     </div>

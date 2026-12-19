@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ChevronRight, ListChecks, Route } from 'lucide-react';
+import { ArrowRight, ChevronRight, ListChecks, Network, Route } from 'lucide-react';
 import Layout from '../../layouts/Layout.astro';
 import { getLessons } from '../../lib/lessons';
 import '../../styles/lessons.css';
@@ -34,13 +34,23 @@ const description = 'Follow a web request through DNS, IP addressing and routing
         </li>
       ))}
     </ol>
-    <a class="lesson-lab" href={import.meta.env.BASE_URL}>
-      <Route size={28} aria-hidden="true" />
-      <div>
-        <h2>Protocol lab</h2>
-        <p>Step through DNS, TCP, TLS and HTTP as a browser opens a website.</p>
-      </div>
-      <ArrowRight size={21} aria-hidden="true" />
-    </a>
+    <div class="lesson-labs">
+      <a class="lesson-lab" href={import.meta.env.BASE_URL}>
+        <Route size={28} aria-hidden="true" />
+        <div>
+          <h2>Web request lab</h2>
+          <p>Step through DNS, TCP, TLS and HTTP as a browser opens a website.</p>
+        </div>
+        <ArrowRight size={21} aria-hidden="true" />
+      </a>
+      <a class="lesson-lab" href={import.meta.env.BASE_URL+'labs/dhcp/'}>
+        <Network size={28} aria-hidden="true" />
+        <div>
+          <h2>DHCP lab</h2>
+          <p>Watch a device get an IPv4 address, renew a lease or wait for a missing offer.</p>
+        </div>
+        <ArrowRight size={21} aria-hidden="true" />
+      </a>
+    </div>
   </main>
 </Layout>

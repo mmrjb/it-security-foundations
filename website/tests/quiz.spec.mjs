@@ -3,7 +3,8 @@ import { questionBank } from '../src/lib/questions.ts';
 import { drawRound, practiceSize } from '../src/lib/quiz.ts';
 
 const topics = Object.keys(questionBank);
-const lessons = topics.filter(id => id !== 'lab');
+const labs = {lab: './', dhcp: 'labs/dhcp/'};
+const lessons = topics.filter(id => !Object.hasOwn(labs, id));
 const bank = new Map(topics.flatMap(id =>
   questionBank[id].map(question => [question.prompt, { ...question, id }])
 ));
@@ -32,10 +33,10 @@ test('each topic has two fresh rounds and shuffling keeps the correct answer', (
   expect(JSON.stringify(questionBank)).toBe(original);
 });
 
-async function playRound(page, missFirst = false) {
+async function playRound(page, {total = practiceSize, missFirst = false} = {}) {
   const items = [];
-  for (let i = 0; i < 5; i++) {
-    await expect(page.locator('.quiz-counter')).toContainText('Question '+(i+1)+' of 5');
+  for (let i = 0; i < total; i++) {
+    await expect(page.locator('.quiz-counter')).toContainText('Question '+(i+1)+' of '+total);
     const question = bank.get(await page.locator('#quiz-prompt').textContent());
     items.push(question);
     const miss = missFirst && i === 0;
@@ -47,25 +48,28 @@ async function playRound(page, missFirst = false) {
     await expect(page.locator('.quiz-feedback p')).toHaveText(question.explanation);
     await page.locator('.quiz-next').click();
   }
-  await expect(page.locator('#quiz-prompt')).toContainText((missFirst ? 4 : 5)+' out of 5');
+  await expect(page.locator('#quiz-prompt')).toContainText((total - Number(missFirst))+' out of '+total);
   return items;
 }
 
 test('mixed practice covers each topic once, reviews mistakes and saves the best result', async ({page}) => {
+  const total = topics.length;
   await page.goto('./');
+  await page.evaluate(() => localStorage.setItem('packetpath.quiz.mixed.best.v1','5'));
   await page.getByRole('link', {name:'Quiz',exact:true}).click();
   await expect(page.getByLabel('Quiz topic')).toHaveValue('mixed');
   await expect(page.locator('.quiz-source')).not.toBeEmpty();
-  const first = await playRound(page, true);
+  await expect(page.locator('.quiz-best')).toHaveCount(0);
+  const first = await playRound(page, {total, missFirst: true});
   expect(first.map(q => q.id).sort()).toEqual([...topics].sort());
   await expect(page.locator('.quiz-review')).toHaveCount(1);
-  const review = first[0].id === 'lab' ? './' : 'lessons/'+first[0].id+'/';
+  const review = labs[first[0].id] ?? 'lessons/'+first[0].id+'/';
   await expect(page.locator('.quiz-review a')).toHaveAttribute('href', new URL(review, new URL('../', page.url())).pathname);
   await page.getByRole('button', {name:'Try again'}).click();
-  const second = await playRound(page);
+  const second = await playRound(page, {total});
   expect(second.some(item => first.includes(item))).toBe(false);
   await page.reload();
-  await expect(page.locator('.quiz-best')).toContainText('5/5');
+  await expect(page.locator('.quiz-best')).toContainText(total+'/'+total);
   await page.getByLabel('Quiz topic').selectOption('lab');
   await expect(page.locator('.quiz-best')).toHaveCount(0);
   await expect(page).toHaveURL(/quiz\/\?topic=lab$/);
@@ -93,7 +97,7 @@ test('each lesson opens its own five-question quiz from the index and article', 
   }
 });
 
-test('lab quiz keeps its existing score, resets on shuffle and supports switching topics', async ({page}) => {
+test('web request quiz keeps its existing score, resets on shuffle and supports switching topics', async ({page}) => {
   await page.goto('./');
   await page.evaluate(() => localStorage.setItem('packetpath.quiz.web-request.best.v1','3'));
   await page.getByRole('link', {name:'Take lab quiz'}).click();
@@ -111,5 +115,21 @@ test('lab quiz keeps its existing score, resets on shuffle and supports switchin
   await expect(page.locator('.quiz-best')).toHaveCount(0);
   await page.goto('quiz/?topic=unknown');
   await expect(picker).toHaveValue('mixed');
-  await expect(page.locator('.quiz-counter')).toContainText('Question 1 of 5');
+  await expect(page.locator('.quiz-counter')).toContainText('Question 1 of '+topics.length);
+});
+
+test('DHCP quiz returns to its lab and saves a separate score', async ({page, baseURL}) => {
+  await page.goto(labs.dhcp);
+  await page.getByRole('link', {name:'Take lab quiz'}).click();
+  const picker = page.getByLabel('Quiz topic');
+  await expect(picker).toHaveValue('dhcp');
+  await expect(page.locator('.quiz-description')).toHaveText('5 random questions from this lab.');
+  const items = await playRound(page, {missFirst: true});
+  expect(items.every(q => q.id === 'dhcp')).toBe(true);
+  await expect(page.locator('.quiz-review a')).toHaveAttribute('href', new URL(labs.dhcp, baseURL).pathname);
+  await picker.selectOption({label:'Web request lab'});
+  await expect(page.locator('.quiz-best')).toHaveCount(0);
+  await picker.selectOption({label:'DHCP lab'});
+  await expect(page.locator('.quiz-best')).toContainText('4/5');
+  await expect(page).toHaveURL(/quiz\/\?topic=dhcp$/);
 });

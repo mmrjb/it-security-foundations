@@ -1,16 +1,12 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Lab from '../components/Lab';
-import { steps } from '../lib/protocol';
-import '../styles/lab.css';
+import LabPage from '../layouts/LabPage.astro';
 ---
-<Layout title="How a website opens" active="lab">
-  <main id="main" class="wrap lab">
-    <Lab client:load />
-    <noscript>
-      <style is:inline>.lab-frame, .scenario, .examine { display: none; }</style>
-      <h2>Follow the request</h2>
-      <ol>{steps.map(step => <li><b>{step.title}</b><p>{step.explanation}</p></li>)}</ol>
-    </noscript>
-  </main>
-</Layout>
+
+<LabPage kind="web" title="How a website opens" description="Follow a web request from DNS lookup to the first response.">
+  <details class="notes">
+    <summary>About this simulation</summary>
+    <p>This example opens a new connection to example.com with no cached DNS answer. It uses IPv4, TCP port 443, TLS 1.3 and HTTP/1.1. The IP addresses are examples. No traffic is sent to these hosts.</p>
+    <p>Each step groups related messages, which can span several packets. HTTP details show what the endpoints can read after decryption. With a cached address, a reused connection or HTTP/3 over QUIC, the sequence changes.</p>
+    <p>Explore the specifications for <a href="https://www.rfc-editor.org/rfc/rfc1035#section-4">DNS</a>, <a href="https://www.rfc-editor.org/rfc/rfc9293#section-3.5">TCP</a>, <a href="https://www.rfc-editor.org/rfc/rfc8446#section-2">TLS</a> and <a href="https://www.rfc-editor.org/rfc/rfc9112#section-3">HTTP</a>.</p>
+  </details>
+</LabPage>

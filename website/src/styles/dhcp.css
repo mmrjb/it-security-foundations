@@ -1,0 +1,69 @@
+/* Hallmark · theme: Console · shape: app screen · scope: DHCP lab */
+/* Keep each packet name just above its arrow, leaving the packet path unobstructed. */
+.dhcp-diagram .url { top: 12px; }
+.dhcp-lane { stroke: var(--path); stroke-width: 1.5; stroke-dasharray: 4 6; }
+.dhcp-arrow {
+  fill: none;
+  stroke: var(--path);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dhcp-arrow[data-sent=true] { stroke: color-mix(in srgb, var(--accent) 45%, var(--path)); }
+.dhcp-arrow[data-active=true] { stroke: var(--signal); stroke-width: 2.5; }
+.dhcp-row {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: var(--space-sm);
+  color: var(--muted);
+  font-size: 14px;
+}
+.dhcp-row[data-active=true] { color: var(--text); }
+.dhcp-row .packet-tag { position: static; transform: none; }
+.dhcp-name { font: 520 13px/1.45 var(--mono); color: var(--soft); }
+.dhcp-diagram[data-small=true] .dhcp-name { font-size: 11px; }
+.dhcp-diagram[data-small=true] .machine-id { top: 100%; }
+.dhcp-diagram[data-small=true] .machine-id strong { font-size: 13px; }
+.dhcp-diagram[data-small=true] .machine-id span { font-size: 12px; }
+.lab-frame .dhcp-diagram[data-small=true] { min-height: 366px; }
+@media (max-width: 700px) {
+  .lab-frame .dhcp-diagram { min-height: 366px; }
+}
+.lease-clock {
+  margin-block: 36px var(--space-lg);
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.lease-clock h2 { font-size: 1.5rem; line-height: 1.3; }
+.lease-clock p { color: var(--muted); line-height: 1.55; margin: var(--space-xs) 0 0; max-width: 72ch; }
+.lease-clock a { color: var(--accent); text-underline-offset: 3px; }
+.lease-clock ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-lg) 0;
+  padding: 0;
+}
+.lease-clock li { font-size: .95rem; line-height: 1.55; color: var(--muted); }
+.lease-clock time {
+  display: block;
+  border-top: 2px solid;
+  padding-top: var(--space-sm);
+  color: var(--accent);
+  font: 530 .95rem/1.4 var(--mono);
+}
+.lease-clock li:nth-child(2) time { color: var(--blue); }
+.lease-clock li:nth-child(3) time { color: var(--purple); }
+.lease-clock li:last-child time { color: var(--danger); }
+.lease-clock strong { display: block; font-size: 1.05rem; font-weight: 590; color: var(--text); margin: var(--space-xs) 0 var(--space-2xs); }
+@media (max-width: 760px) {
+  .lease-clock ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+}
+@media (max-width: 380px) {
+  .lease-clock ol { grid-template-columns: 1fr; }
+}

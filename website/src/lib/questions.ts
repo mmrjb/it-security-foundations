@@ -332,4 +332,66 @@ export const questionBank: Record<string, Question[]> = {
       explanation: 'A successful response covers the requested resource. The HTML can point to more files the browser needs to display the page.',
     },
   ],
+  dhcp: [
+    {
+      prompt: 'A laptop joins the network with no IPv4 lease. Which message does it send to find a DHCP server?',
+      choices: ['DHCPDISCOVER', 'DHCPOFFER', 'DHCPACK'],
+      correct: 0,
+      explanation: 'The client broadcasts DHCPDISCOVER so a server on the local network can offer an address and settings.',
+    },
+    {
+      prompt: 'Why does the first DHCPDISCOVER travel from 0.0.0.0 to 255.255.255.255?',
+      choices: ['The lease has already expired', 'The client has no address yet and is looking for a server', 'The client is checking its DNS settings'],
+      correct: 1,
+      explanation: 'The client uses 0.0.0.0 as its source before it has an address. The broadcast destination reaches the local network.',
+    },
+    {
+      prompt: 'Which UDP ports carry the first DHCPDISCOVER from the laptop to the server?',
+      choices: ['From 67 to 68', 'From 68 to 53', 'From 68 to 67'],
+      correct: 2,
+      explanation: 'A DHCPv4 client uses UDP port 68 and sends to server port 67. Replies on this network travel from 67 back to 68.',
+    },
+    {
+      prompt: 'The server offers 192.0.2.10. What does the laptop send to select that offer?',
+      choices: ['DHCPREQUEST', 'DHCPACK', 'DHCPOFFER'],
+      correct: 0,
+      explanation: 'The client broadcasts DHCPREQUEST with the address it wants and the server it selected. It waits for confirmation before using the address.',
+    },
+    {
+      prompt: 'Which message confirms that the DHCP server has granted the laptop a lease?',
+      choices: ['DHCPOFFER', 'DHCPACK', 'DHCPDISCOVER'],
+      correct: 1,
+      explanation: 'The offer proposes an address. DHCPACK confirms the lease and supplies the settings the client can use.',
+    },
+    {
+      prompt: 'Why does the client broadcast DHCPREQUEST when it selects an offer, even though it knows which server it wants?',
+      choices: ['To resolve the server’s DNS name', 'To ask every server for a separate lease', 'To let any other DHCP servers know which offer it chose'],
+      correct: 2,
+      explanation: 'The request identifies the chosen server. Other servers that offered an address can return it to their available pool.',
+    },
+    {
+      prompt: 'The lab assigns 192.0.2.10/24 with gateway 192.0.2.1 and DNS resolver 192.0.2.53. Which device forwards traffic to other networks?',
+      choices: ['The resolver at 192.0.2.53', 'The gateway at 192.0.2.1', 'The DHCP server at 192.0.2.2'],
+      correct: 1,
+      explanation: 'The default gateway forwards traffic beyond the local subnet. DHCP supplies its address along with the subnet mask and DNS settings.',
+    },
+    {
+      prompt: 'The laptop broadcasts DHCPDISCOVER and times out without an offer. What should you check first?',
+      choices: ['Whether the DHCP server is reachable and has free addresses', 'Whether the DNS resolver knows example.com', 'Whether the web server’s certificate is current'],
+      correct: 0,
+      explanation: 'The client has no offer to select. Check whether a server is reachable and has addresses available. The timeout alone cannot identify the cause.',
+    },
+    {
+      prompt: 'An eight-hour lease starts at 08:00. With the default renewal timer, around what time does the client first try to renew?',
+      choices: ['10:00', '16:00', '12:00'],
+      correct: 2,
+      explanation: 'The first renewal timer normally runs for half the lease. Four hours after 08:00 is 12:00, leaving time to retry before expiry.',
+    },
+    {
+      prompt: 'The laptop still holds its lease for 192.0.2.10. Where does it send the first renewal request in this lab?',
+      choices: ['Directly to the DHCP server at 192.0.2.2', 'To the broadcast address 255.255.255.255', 'To the DNS resolver at 192.0.2.53'],
+      correct: 0,
+      explanation: 'The client knows which server granted the lease and has a valid address. It sends a unicast DHCPREQUEST directly to that server.',
+    },
+  ],
 };

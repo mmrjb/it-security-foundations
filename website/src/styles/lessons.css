@@ -39,6 +39,7 @@
 .lesson-quiz:hover { border-color: var(--accent); background: var(--tint); }
 .lesson-reader .lesson-quiz { margin-top: var(--space-lg); background: var(--tint); }
 .lesson-list li + li { border-top: 1px solid var(--line); }
+.lesson-labs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: var(--space-md); }
 .lesson-open, .lesson-lab {
   display: grid;
   grid-template-columns: 2.25rem minmax(0, 1fr) auto auto;
